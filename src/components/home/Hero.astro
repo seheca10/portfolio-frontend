@@ -1,0 +1,178 @@
+---
+import { urlFor } from '../../utils/imageUrl.js';
+
+const { profile } = Astro.props;
+
+const nameParts = profile?.name?.trim().split(/\s+/) || [];
+const firstName = nameParts[0] || 'Sebastian';
+const lastName = nameParts.slice(1).join(' ') || 'Henao';
+
+const image = profile?.profileImage;
+---
+
+<section
+  id="home"
+  class="relative min-h-screen overflow-hidden pt-20 lg:pt-15"
+>
+  <div class="container">
+    <div
+      class="grid min-h-[calc(100vh-8rem)] items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(380px,0.85fr)] lg:gap-16"
+    >
+      <!-- ================================================= -->
+      <!-- LEFT -->
+      <!-- ================================================= -->
+      <div class="relative z-10 py-12 lg:py-16">
+        <!-- EYEBROW -->
+        <div class="mb-8 flex items-center gap-3 lg:mb-10">
+          <span
+            class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_16px_var(--color-primary)] animate-pulse"
+          ></span>
+          <span
+            class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]"
+          >
+            Disponible para ayudarte
+          </span>
+        </div>
+
+        <!-- TITLE -->
+        <h1
+          class="max-w-[900px] font-bold leading-[0.82] tracking-[-0.075em]"
+        >
+          <!-- I'M + FIRST NAME -->
+          <span class="block text-[clamp(4rem,8vw,6.5rem)]">
+            <span class="text-[var(--color-text)]">I'm </span>
+            <span class="text-[var(--color-primary)]">
+              {firstName}
+            </span>
+          </span>
+
+          <!-- LAST NAME -->
+          <span
+            class="block text-[clamp(4rem,8vw,5.5rem)] text-[var(--color-primary)]"
+          >
+            {lastName}
+          </span>
+        </h1>
+
+        <!-- PROFESSION -->
+          <span
+            class="mt-5 block text-[clamp(2.5rem,4.5vw,3.7rem)] leading-[0.95] tracking-[-0.055em] text-[var(--color-text)]"
+          >
+            {profile?.role}
+          </span>
+
+        <!-- DESCRIPTION -->
+        <p
+          class="mt-8 max-w-[650px] text-base leading-7 text-[var(--color-text-muted)] md:text-lg lg:mt-10"
+        >
+          Diseño y desarrollo experiencias digitales modernas, rápidas y escalables para marcas y productos que quieren destacar en la web.
+        </p>
+
+        <!-- ACTIONS -->
+        <div class="mt-8 flex flex-wrap items-center gap-4 lg:mt-9">
+        <!-- Botón Primario Verde -->
+        <a
+            href="#contact"
+            class="group inline-flex items-center justify-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-3.5 text-base font-semibold !text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(184,255,53,0.3)]"
+        >
+            <span>Conversamos</span>
+            <span
+            class="text-lg leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            >
+            ↗
+            </span>
+        </a>
+
+        <!-- Botón Secundario Delineado -->
+        <a
+            href="#projects"
+            class="inline-flex items-center justify-center rounded-full border border-white/15 bg-transparent px-8 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:border-white/40 hover:bg-white/5 hover:scale-[1.02]"
+        >
+            Ver mi trabajo
+        </a>
+        </div>
+      </div>
+
+      <!-- ================================================= -->
+      <!-- RIGHT (AJUSTADO PARA LA POSE SENTADO CON EFECTO 3D) -->
+      <!-- ================================================= -->
+      <div
+        class="relative hidden h-[620px] items-center justify-center lg:flex"
+      >
+        <!-- NUMBER -->
+        <span
+          class="absolute right-0 top-10 z-30 text-xs tracking-[0.18em] text-[var(--color-text-muted)]"
+        >
+          01 / 04
+        </span>
+
+        <!-- MAIN CONTAINER -->
+        <div
+          class="relative flex items-center justify-center aspect-square w-[450px]"
+        >
+          <!-- Halo Neón Concentrado (Detrás de la cabeza) -->
+          <div
+            class="absolute top-4 inset-x-8 h-[75%] z-0 rounded-full bg-[radial-gradient(circle_at_50%_40%,var(--color-primary),transparent_65%)] opacity-35 blur-3xl pointer-events-none"
+          ></div>
+
+          <!-- Outer Ring -->
+          <div
+            class="absolute inset-0 z-0 rounded-full border border-[var(--color-border)] opacity-40"
+          ></div>
+
+          <!-- Inner Accent Ring -->
+          <div
+            class="absolute inset-8 z-0 rounded-full border border-[var(--color-primary)]/30"
+          ></div>
+
+          <!-- Solid Back Circle -->
+          <div
+            class="absolute inset-12 z-0 rounded-full bg-gradient-to-b from-[var(--color-surface)] to-[var(--color-bg)] border border-[var(--color-border)]"
+          ></div>
+
+          <!-- Accent Neon Dots -->
+          <span
+            class="absolute right-4 top-12 z-20 h-3.5 w-3.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_20px_var(--color-primary)]"
+          ></span>
+          <span
+            class="absolute left-8 bottom-24 z-20 h-2 w-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] opacity-70"
+          ></span>
+
+          <!-- PHOTO INTEGRATION -->
+          {image && (
+            <div class="absolute -bottom-6 z-10 flex h-[130%] w-full items-end justify-center pointer-events-none">
+              <img
+                src={urlFor(image)
+                  .width(1000)
+                  .auto('format')
+                  .url()}
+                alt={profile?.name || 'Perfil'}
+                class="h-full max-h-[550px] w-auto object-contain object-bottom filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.7)]"
+              />
+            </div>
+          )}
+        </div>
+
+        <!-- LOCATION BADGE FLOTANTE -->
+        <div
+          class="absolute bottom-4 left-0 z-30 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/90 backdrop-blur-md px-5 py-3 shadow-2xl transition-all duration-300 hover:border-[var(--color-primary)]/50"
+        >
+          <div class="flex items-center gap-2">
+            <span class="text-xs uppercase tracking-[0.15em] text-[var(--color-text-muted)]">
+              Establecido en Colombia
+            </span>
+            <span class="text-sm">🇨🇴</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLL -->
+  <div
+    class="absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-4 text-[10px] uppercase tracking-[0.25em] text-[var(--color-text-muted)] md:flex z-20"
+  >
+    <span>Scroll to explore</span>
+    <span class="h-px w-14 bg-[var(--color-border)]"></span>
+  </div>
+</section>

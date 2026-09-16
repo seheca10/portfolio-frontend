@@ -1,0 +1,115 @@
+---
+import { urlFor } from '../../utils/imageUrl.js';
+
+// posts.astro
+const { posts } = Astro.props;
+
+const sectionTitle = 'Publicaciones y Artículos';
+
+function getHref(post) {
+  if (post.externalUrl) return post.externalUrl;
+  
+  // Si el slug viene de Sanity, la propiedad del texto es slug.current
+  const slugString = typeof post.slug === 'object' ? post.slug?.current : post.slug;
+  
+  if (slugString) return `/blog/${slugString}`;
+  
+  return "#";
+}
+---
+
+<section id="posts" class="relative py-20 lg:py-28 overflow-hidden">
+  <!-- GRID DE FONDO DECORATIVO -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem]"
+  ></div>
+
+  <div class="container relative z-10 mx-auto px-4">
+    <!-- ENCABEZADO DE SECCIÓN -->
+    <div class="mb-14 lg:mb-20">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] animate-pulse"></span>
+        <span class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
+          Blog & Publicaciones
+        </span>
+      </div>
+
+      <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.05em] text-white">
+        {sectionTitle}
+      </h2>
+    </div>
+
+    <!-- GRID DE CARDS -->
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts?.map((post) => (
+        <article class="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0b0b]/80 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--color-primary)]/40 hover:bg-[#0b0b0b] hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          
+          <div>
+            <!-- IMAGEN DE PREVISUALIZACIÓN -->
+            {post.image && (
+              <div class="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-white/5 aspect-video">
+                <img 
+                  src={urlFor(post.image).width(1000).auto('format').url()}
+                  alt={post.title} 
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            )}
+
+            <!-- ENCABEZADO DE LA CARD -->
+            <div class="mb-4">
+              <h3 class="text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[var(--color-primary)]">
+                {post.title}
+              </h3>
+            </div>
+
+            <!-- DESCRIPCIÓN / EXCERPT -->
+            <p class="text-sm font-normal leading-relaxed text-[var(--color-text-muted,#9ca3af)] mb-6">
+              {post.excerpt}
+            </p>
+          </div>
+
+          <div>
+            <!-- CATEGORÍAS -->
+            {post.categories && post.categories.length > 0 && (
+              <div class="pt-4 border-t border-white/10 mb-6">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-3">
+                  Categorías
+                </span>
+                
+                <div class="flex flex-wrap gap-2">
+                  {post.categories.map((category) => (
+                    <div 
+                      class="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white transition-colors group-hover:border-[var(--color-primary)]/20 group-hover:bg-[var(--color-primary)]/5"
+                      title={category.categoryName}
+                    >
+                      {category.icon ? (
+                        <i class={`devicon-${category.icon}-plain text-[var(--color-primary)] text-sm`} />
+                      ) : (
+                        <span class="text-xs">⚡</span>
+                      )}
+                      <span>{category.categoryName}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <!-- BOTÓN DE LECTURA (Pasamos el objeto 'post' completo) -->
+            <a
+              href={getHref(post)}
+              class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-6 py-2.5 text-sm font-bold !text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(184,255,53,0.35)]"
+            >
+              <span>Leer Artículo</span>
+              <span class="text-base leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                ↗
+              </span>
+            </a>
+          </div>
+
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

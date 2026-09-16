@@ -1,11 +1,42 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from '../layouts/Layout.astro'
+import Navbar from '../components/layouts/Navbar.astro'
+import Hero from '../components/home/Hero.astro'
+import Experience from '../components/home/Experience.astro'
+import Skills from '../components/home/Skills.astro'
+import Projects from '../components/home/Projects.astro'
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { getProfile } from '../utils/sanity.js'
+import { getExperience } from '../utils/sanity.js'
+import { getSkills } from '../utils/sanity.js'
+import { getProjects } from '../utils/sanity.js'
+import { getPosts } from '../utils/sanity.js'
+import LatestPosts from '../components/home/LatestPosts.astro'
+import Footer from '../components/layouts/Footer.astro'
+
+const profile = await getProfile()
+const experience = await getExperience()
+const skills = await getSkills()
+const projects = await getProjects()
+const posts = await getPosts()
 ---
 
 <Layout>
-	<Welcome />
+  <Navbar name={profile.name}/>
+
+  <main>
+    <Hero profile={profile} />
+
+	<Experience experience={experience} />
+
+	<Skills skills={skills} />
+
+  <Projects projects={projects} />
+
+  <LatestPosts posts={posts} />
+
+  </main>
+
+  <Footer />
+
 </Layout>

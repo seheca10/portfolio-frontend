@@ -1,0 +1,32 @@
+---
+import { getPosts } from "../../utils/sanity";
+
+// 1. Debe ser 'export async function getStaticPaths'
+export async function getStaticPaths() {
+  const posts = await getPosts();
+
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+// 2. Extraemos la prop individual de cada post
+const { post } = Astro.props;
+---
+
+<main class="container mx-auto px-4 py-20 text-white">
+  <article class="max-w-3xl mx-auto">
+    <h1 class="text-4xl font-bold mb-4">{post?.title}</h1>
+    
+    {post?.image && (
+      <img 
+        src={post.image} 
+        alt={post.title} 
+        class="w-full aspect-video object-cover rounded-xl my-6 border border-white/10" 
+      />
+    )}
+
+    <p class="text-gray-400 text-lg leading-relaxed">{post?.excerpt}</p>
+  </article>
+</main>

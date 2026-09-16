@@ -1,0 +1,108 @@
+---
+const { name } = Astro.props;
+
+// Cambiamos href de 'Sobre Mi' a '#top'
+const navItems = [
+  { label: 'Sobre Mi', href: '#top' },
+  { label: 'Experiencia', href: '#experience' },
+  { label: 'Habilidades', href: '#skills' },
+  { label: 'Proyectos', href: '#projects' },
+];
+---
+
+<header class="fixed left-0 top-0 z-50 w-full">
+  <div class="container pt-4 lg:pt-6">
+    <div
+      class="flex items-center justify-between rounded-full border border-white/10 bg-[#0b0b0b]/80 px-6 py-3.5 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300"
+    >
+      <!-- LOGO -->
+      <a
+        href="#top"
+        id="logo-link"
+        class="text-[19px] font-bold tracking-[-0.05em] text-white transition-opacity hover:opacity-80"
+      >
+        {name}<span class="text-[var(--color-primary)]">.</span>
+      </a>
+
+      <!-- NAVIGATION -->
+      <nav class="hidden items-center gap-8 md:flex">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class="nav-link text-sm font-medium text-[var(--color-text-muted)] transition-colors duration-200 hover:text-[var(--color-primary)]"
+          >
+            {item.label}
+          </a>
+        ))}
+
+        <a
+          href="/blog"
+          class="text-sm font-medium text-[var(--color-text-muted)] transition-colors duration-200 hover:text-[var(--color-primary)]"
+        >
+          Blog
+        </a>
+      </nav>
+
+      <!-- CTA -->
+      <a
+        href="#contact"
+        class="nav-link group inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-6 py-2.5 text-sm font-bold !text-black transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(184,255,53,0.35)]"
+      >
+        <span>Let's Talk</span>
+        <span class="text-base leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          ↗
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  function initSmoothScroll() {
+    // 1. Unificamos la función para hacer Scroll Top
+    const scrollToTop = (e: Event) => {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+      history.pushState(null, '', window.location.pathname);
+    };
+
+    // Evento para el LOGO
+    const logoLink = document.getElementById('logo-link');
+    logoLink?.addEventListener('click', scrollToTop);
+
+    // 2. Manejo de desplazamiento para todos los demás enlaces .nav-link
+    const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link');
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+
+        if (href === '#top') {
+          // Si el nav-link apunta a #top (como 'Sobre Mi'), ejecuta scroll top
+          scrollToTop(e);
+        } else if (href && href.startsWith('#')) {
+          // Para cualquier otro ID (#experience, #skills, etc.)
+          e.preventDefault();
+          const targetId = href.substring(1);
+          const targetSection = document.getElementById(targetId);
+
+          if (targetSection) {
+            targetSection.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+
+            history.pushState(null, '', href);
+          }
+        }
+      });
+    });
+  }
+
+  // Ejecutar inicialización
+  initSmoothScroll();
+  document.addEventListener('astro:page-load', initSmoothScroll);
+</script>

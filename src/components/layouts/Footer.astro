@@ -1,0 +1,56 @@
+---
+const currentYear = new Date().getFullYear();
+
+const socialLinks = [
+  { name: 'GitHub', url: 'https://github.com/tu-usuario', icon: 'devicon-github-original' },
+  { name: 'LinkedIn', url: 'https://linkedin.com/in/tu-usuario', icon: 'devicon-linkedin-plain' },
+  { name: 'Twitter / X', url: 'https://x.com/tu-usuario', icon: 'devicon-twitter-original' },
+];
+---
+
+<footer class="relative border-t border-white/10 bg-[#0b0b0b] py-8 text-white overflow-hidden">
+  <!-- GRID DE FONDO DECORATIVO -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:4rem_4rem]"
+  ></div>
+
+  <div class="container relative z-10 mx-auto px-4 max-w-6xl">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <!-- IDENTIDAD Y DERECHOS -->
+      <div class="flex flex-col items-center md:items-start gap-1">
+        <span class="text-base font-bold tracking-tight text-white">
+          Sebastian Henao Cardona
+        </span>
+        <p class="text-xs text-[var(--color-text-muted,#9ca3af)]">
+          © {currentYear} • Desarrollado con Astro & Tailwind CSS
+        </p>
+      </div>
+
+      <!-- REDES SOCIALES -->
+      <div class="flex items-center gap-4">
+        {socialLinks.map((social) => (
+          <a
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.name}
+            class="flex items-center justify-center h-10 w-10 rounded-full border border-white/10 bg-white/5 text-gray-300 transition-all duration-300 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)]/10 hover:text-[var(--color-primary)] hover:scale-110"
+          >
+            <i class={`${social.icon} text-lg`} />
+          </a>
+        ))}
+      </div>
+
+      <!-- BOTÓN SCROLL AL INICIO -->
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted,#9ca3af)] transition-colors duration-200 hover:text-[var(--color-primary)]"
+      >
+        <span>Volver arriba</span>
+        <span class="text-sm">↑</span>
+      </a>
+
+    </div>
+  </div>
+</footer>

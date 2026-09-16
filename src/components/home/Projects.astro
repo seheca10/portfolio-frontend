@@ -1,0 +1,119 @@
+---
+// Projects.astro
+const { projects } = Astro.props;
+
+const sectionTitle = 'Proyectos Destacados';
+---
+
+<section id="projects" class="relative py-20 lg:py-28 overflow-hidden">
+  <!-- GRID DE FONDO DECORATIVO -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem]"
+  ></div>
+
+  <div class="container relative z-10 mx-auto px-4">
+    <!-- ENCABEZADO DE SECCIÓN -->
+    <div class="mb-14 lg:mb-20">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] animate-pulse"></span>
+        <span class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
+          Portafolio & Trabajos
+        </span>
+      </div>
+
+      <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.05em] text-white">
+        {sectionTitle}
+      </h2>
+    </div>
+
+    <!-- GRID DE CARDS DE PROYECTOS -->
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {projects?.map((proj) => (
+        <article class="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0b0b]/80 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--color-primary)]/40 hover:bg-[#0b0b0b] hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          
+          <div>
+            <!-- IMAGEN DE PREVISUALIZACIÓN (Opcional si proj.image existe) -->
+            {proj.image && (
+              <div class="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-white/5 aspect-video">
+                <img 
+                  src={proj.image} 
+                  alt={proj.title} 
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            )}
+
+            <!-- ENCABEZADO DE LA CARD -->
+            <div class="mb-4">
+              <h3 class="text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[var(--color-primary)]">
+                {proj.title}
+              </h3>
+            </div>
+
+            <!-- DESCRIPCIÓN -->
+            <p class="text-sm font-normal leading-relaxed text-[var(--color-text-muted,#9ca3af)] mb-6">
+              {proj.description}
+            </p>
+          </div>
+
+          <div>
+            <!-- SECCIÓN DE TECNOLOGÍAS USADAS -->
+            {proj.technologies && proj.technologies.length > 0 && (
+              <div class="pt-4 border-t border-white/10">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-white/50 mb-3">
+                  Tecnologías
+                </span>
+                
+                <div class="flex flex-wrap gap-2">
+                  {proj.technologies.map((technology) => (
+                    <div 
+                      class="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white transition-colors group-hover:border-[var(--color-primary)]/20 group-hover:bg-[var(--color-primary)]/5"
+                      title={technology.skillName}
+                    >
+                      {technology.icon ? (
+                        <i class={`devicon-${technology.icon}-plain text-[var(--color-primary)] text-sm`} />
+                      ) : (
+                        <span class="text-xs">⚡</span>
+                      )}
+                      <span>{technology.skillName}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <!-- ENLACES DEL PROYECTO (Opcional si manejas links) -->
+            {(proj.link || proj.github) && (
+              <div class="mt-6 flex items-center gap-4 text-xs font-medium">
+                {proj.link && (
+                  <a 
+                    href={proj.link} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[var(--color-primary)] hover:underline"
+                  >
+                    <span>Ver Demo</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  </a>
+                )}
+                {proj.github && (
+                  <a 
+                    href={proj.github} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-white/70 hover:text-white transition-colors"
+                  >
+                    <span>Código</span>
+                    <i class="devicon-github-original text-sm"></i>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
