@@ -1,7 +1,10 @@
 ---
 import '../styles/global.css'
+import { getProfile } from '../utils/sanity';
 
-const { title = 'Tu Nombre — Web Developer' } = Astro.props
+const profile = await getProfile();
+
+const { title = profile.name + ' ' + profile.role + ' Web Developer' } = Astro.props
 ---
 
 <!doctype html>

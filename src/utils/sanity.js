@@ -1,8 +1,8 @@
 import { createClient } from '@sanity/client'
 
 export const sanity = createClient({
-  projectId: 'e02vjjy0',
-  dataset: 'production',
+  projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
+  dataset: import.meta.env.PUBLIC_SANITY_DATASET,
   apiVersion: '2026-01-01',
   useCdn: true,
 })
@@ -18,7 +18,10 @@ export async function getProfile() {
 
 export async function getProjects() {
   return sanity.fetch(`
-    *[_type == "project"] | order(_createdAt desc)
+    *[_type == "project"]{
+      ...,
+      'image': image.asset->url
+    }
   `)
 }
 

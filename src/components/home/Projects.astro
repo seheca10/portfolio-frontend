@@ -1,4 +1,6 @@
 ---
+import { urlFor } from "../../utils/imageUrl";
+
 // Projects.astro
 const { projects } = Astro.props;
 
@@ -36,7 +38,7 @@ const sectionTitle = 'Proyectos Destacados';
             {proj.image && (
               <div class="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-white/5 aspect-video">
                 <img 
-                  src={proj.image} 
+                  src={urlFor(proj.image)} 
                   alt={proj.title} 
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
