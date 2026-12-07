@@ -1,179 +1,95 @@
 ---
-import { urlFor } from '../../utils/imageUrl.js';
+import { urlFor } from '../../utils/imageUrl.js'
+import { CONTACT, YEARS } from '../../data/site.js'
 
-const { profile } = Astro.props;
+const { profile } = Astro.props
+const image = profile?.profileImage
+const role = profile?.role || 'Ingeniero de Sistemas y Telecomunicaciones'
 
-const nameParts = profile?.name?.trim().split(/\s+/) || [];
-const firstName = nameParts[0] || 'Sebastian';
-const lastName = nameParts.slice(1).join(' ') || 'Henao';
-
-const image = profile?.profileImage;
+const facts = [
+  { k: 'Experiencia', v: `+${YEARS} años construyendo software` },
+  { k: 'Especialidad', v: 'Plataformas a medida e integraciones' },
+  { k: 'Stack', v: 'Laravel · React Native · Astro · AWS' },
+  { k: 'Modalidad', v: 'Remoto para toda LatAm' },
+]
 ---
 
-<section
-  id="home"
-  class="relative min-h-screen overflow-hidden pt-20 lg:pt-15"
->
-  <div class="container">
-    <div
-      class="grid min-h-[calc(100vh-8rem)] items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(380px,0.85fr)] lg:gap-16"
-    >
-      <!-- ================================================= -->
-      <!-- LEFT -->
-      <!-- ================================================= -->
-      <div class="relative z-10 py-8 lg:py-16">
-        <!-- EYEBROW -->
-        <div class="mb-6 flex items-center gap-3 lg:mb-10">
-          <span
-            class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)]"
-          ></span>
-          <span
-            class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]"
-          >
-            Disponible para ayudarte
-          </span>
-        </div>
+<section id="top" class="relative overflow-hidden">
+  <div class="container pt-10 pb-16 lg:pt-14 lg:pb-24">
+    <!-- Ficha superior -->
+    <div class="reveal eyebrow flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 text-stone">
+      <span>Portafolio · Edición {new Date().getFullYear()}</span>
+      <span class="hidden sm:inline">{role}</span>
+      <span>{CONTACT.location} · <span data-clock>--:--</span> COT</span>
+    </div>
 
-        <!-- TITLE -->
-        <h1
-          aria-label={`Hola, soy ${profile?.name ?? "Sebastian Henao Cardona"}`}
-          class="max-w-[900px] font-bold leading-[0.82] tracking-[-0.045em]"
-        >
-          <!-- I'M + FIRST NAME -->
-          <span class="mb-3 block text-[clamp(1.5rem,2.6vw,2.4rem)] font-semibold leading-none tracking-[-0.03em] text-[var(--color-text)]">
-            Hola, soy
-          </span>
-          <span class="block text-[clamp(3.5rem,7vw,6.5rem)] text-[var(--color-text)]">
-            {firstName}
-          </span>
-
-          <!-- LAST NAME -->
-          <span
-            class="block text-[clamp(3.5rem,7vw,5.5rem)] bg-gradient-to-r from-[var(--color-primary)] to-[#8fb0ff] bg-clip-text text-transparent pb-2"
-          >
-            {lastName}
-          </span>
+    <div class="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+      <!-- Titular -->
+      <div class="lg:col-span-8">
+        <h1 class="reveal font-display text-[clamp(3.1rem,7.4vw,7.6rem)] leading-[0.92] tracking-[-0.02em]">
+          Convierto procesos manuales en <em class="text-accent">software</em> que hace crecer tu empresa.
         </h1>
 
-        <!-- PROFESSION -->
-        <span
-          class="mt-4 block text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[var(--color-text-muted)]"
-        >
-          {profile?.role}
-        </span>
-
-        <!-- DESCRIPTION -->
-        <p
-          class="mt-6 max-w-[650px] text-base leading-7 text-[var(--color-text-muted)] md:text-lg lg:mt-10"
-        >
-          Convierto procesos manuales en software a medida: plataformas web, apps móviles, integraciones con ERPs y automatización con IA para empresas que quieren crecer sin depender del papel ni de Excel.
+        <p class="reveal mt-8 max-w-xl text-lg leading-relaxed text-ink-2 lg:mt-10">
+          Soy <strong class="font-semibold text-ink">{profile?.name ?? 'Sebastian Henao Cardona'}</strong>. Diseño y construyo plataformas web, apps móviles, integraciones con ERPs y automatizaciones con IA para empresas que ya no caben en Excel.
         </p>
 
-        <!-- ACTIONS -->
-        <div class="mt-8 flex flex-wrap items-center gap-4 lg:mt-9">
-          <!-- Botón Primario Verde -->
+        <div class="reveal mt-9 flex flex-wrap items-center gap-3">
           <a
-            href="https://wa.me/573024264291?text=Hola%20Sebasti%C3%A1n%2C%20vi%20tu%20portafolio%20y%20me%20encantar%C3%ADa%20conversar%20contigo%20para%20desarrollar%20un%20proyecto%20web%20que%20impulse%20mi%20negocio."
+            href={CONTACT.whatsapp()}
             target="_blank"
-            class="group inline-flex items-center justify-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-3.5 text-base font-semibold !text-[var(--color-on-primary)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(79,124,255,0.28)]"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-base font-medium !text-white transition-colors hover:bg-ink"
           >
-            <span>Conversemos</span>
-            <span
-              class="text-lg leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            >
-              ↗
-            </span>
+            Cuéntame tu proyecto
+            <span class="transition-transform group-hover:translate-x-1">→</span>
           </a>
-
-          <!-- Botón Secundario Delineado -->
           <a
-            href="#projects"
-            class="inline-flex items-center justify-center rounded-full border border-white/15 bg-transparent px-8 py-3.5 text-base font-semibold text-white transition-all duration-300 hover:border-white/40 hover:bg-white/5 hover:scale-[1.02]"
+            href="#trabajo"
+            class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-4 text-base font-medium transition-colors hover:border-ink hover:bg-ink hover:!text-paper"
           >
-            Ver mi trabajo
+            Ver casos
           </a>
         </div>
       </div>
 
-      <!-- ================================================= -->
-      <!-- RIGHT (AHORA VISIBLE EN MÓVIL Y ESCRITORIO) -->
-      <!-- ================================================= -->
-      <div
-        class="relative flex h-[380px] sm:h-[480px] lg:h-[620px] items-center justify-center"
-      >
-
-        <!-- MAIN CONTAINER -->
-        <div
-          class="relative flex items-center justify-center aspect-square w-[280px] sm:w-[360px] lg:w-[450px]"
-        >
-          <!-- Halo Neón Concentrado -->
-          <div
-            class="absolute top-4 inset-x-8 h-[75%] z-0 rounded-full bg-[radial-gradient(circle_at_50%_40%,var(--color-primary),transparent_65%)] opacity-35 blur-3xl pointer-events-none"
-          ></div>
-
-          <!-- Outer Ring -->
-          <div
-            class="absolute inset-0 z-0 rounded-full border border-[var(--color-border)] opacity-40"
-          ></div>
-
-          <!-- Inner Accent Ring -->
-          <div
-            class="absolute inset-6 sm:inset-8 z-0 rounded-full border border-[var(--color-primary)]/30"
-          ></div>
-
-          <!-- Solid Back Circle -->
-          <div
-            class="absolute inset-10 sm:inset-12 z-0 rounded-full bg-gradient-to-b from-[var(--color-surface)] to-[var(--color-bg)] border border-[var(--color-border)]"
-          ></div>
-
-          <!-- Accent Neon Dots -->
-          <span
-            class="absolute right-4 top-12 z-20 h-3.5 w-3.5 rounded-full bg-[var(--color-primary)]"
-          ></span>
-          <span
-            class="absolute left-8 bottom-24 z-20 h-2 w-2 rounded-full bg-[var(--color-primary)] opacity-70"
-          ></span>
-
-          <!-- PHOTO INTEGRATION -->
+      <!-- Retrato -->
+      <figure class="reveal lg:col-span-4 lg:pt-4">
+        <div class="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-[28px] bg-accent">
+          <!-- Retícula técnica sobre el bloque de color -->
+          <div class="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:44px_44px]"></div>
+          <span class="eyebrow absolute left-5 top-5 z-10 rounded-full bg-paper/90 px-3 py-1.5 text-ink">
+            ● Disponible
+          </span>
           {image ? (
-            <div class="absolute -bottom-4 lg:-bottom-6 z-10 flex h-[120%] sm:h-[130%] w-full items-end justify-center pointer-events-none">
-              <img
-                src={urlFor(image)
-                  .width(1000)
-                  .auto('format')
-                  .url()}
-                alt={profile?.name || 'Perfil'}
-                class="h-full max-h-[380px] sm:max-h-[460px] lg:max-h-[550px] w-auto object-contain object-bottom filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.7)]"
-              />
-            </div>
-          ) : (
-            /* Fallback visual en caso de que Sanity no devuelva imagen */
-            <div class="absolute inset-12 z-10 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-4xl">
-              👨‍💻
-            </div>
-          )}
+            <img
+              src={urlFor(image).width(900).auto('format').url()}
+              alt={profile?.name || 'Sebastian Henao Cardona'}
+              class="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto object-contain object-bottom grayscale contrast-110"
+              fetchpriority="high"
+            />
+          ) : null}
         </div>
-
-        <!-- LOCATION BADGE FLOTANTE -->
-        <div
-          class="absolute bottom-2 left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 z-30 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]/90 backdrop-blur-md px-4 py-2.5 sm:px-5 sm:py-3 shadow-2xl transition-all duration-300 hover:border-[var(--color-primary)]/50 whitespace-nowrap"
-        >
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] sm:text-xs uppercase tracking-[0.15em] text-[var(--color-text-muted)]">
-              Establecido en Colombia
-            </span>
-            <span class="text-xs sm:text-sm">🇨🇴</span>
-          </div>
-        </div>
-      </div>
+        <figcaption class="eyebrow mx-auto mt-4 flex max-w-[420px] justify-between text-stone">
+          <span>Fig. 01</span>
+          <span>Sebastian Henao Cardona</span>
+        </figcaption>
+      </figure>
     </div>
-  </div>
 
-  <!-- SCROLL -->
-  <div
-    class="absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-4 text-[10px] uppercase tracking-[0.25em] text-[var(--color-text-muted)] md:flex z-20"
-  >
-    <span>Desplázate para ver más</span>
-    <span class="h-px w-14 bg-[var(--color-border)]"></span>
+    <!-- Datos clave -->
+    <dl class="reveal mt-16 grid grid-cols-2 border-t border-line lg:mt-20 lg:grid-cols-4">
+      {facts.map((f, i) => (
+        <div class:list={[
+          'py-6 pr-4',
+          i % 2 === 1 && 'border-l border-line pl-4',
+          i > 1 && 'border-t border-line lg:border-t-0',
+          i > 0 && 'lg:border-l lg:pl-6',
+        ]}>
+          <dt class="eyebrow text-stone">{f.k}</dt>
+          <dd class="mt-2 text-base font-medium leading-snug">{f.v}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>

@@ -9,7 +9,8 @@ Sitio estático construido con **Astro** y **Tailwind CSS**. Todo el contenido (
 | Capa | Tecnología |
 |---|---|
 | Framework | Astro 7 (SSG) |
-| Estilos | Tailwind CSS 4, diseño oscuro con efecto *glassmorphism* |
+| Estilos | Tailwind CSS 4 con tokens en `@theme`: estilo editorial (papel, tinta y naranja señal) |
+| Tipografía | Instrument Serif (titulares), Inter (texto) y JetBrains Mono (etiquetas) |
 | CMS | Sanity (consultas GROQ, Portable Text para el blog) |
 | Imágenes | Sanity Image CDN con formato automático (`@sanity/image-url`) |
 | Hosting | Netlify, con reconstrucción en cada *push* |
@@ -21,14 +22,17 @@ Sitio estático construido con **Astro** y **Tailwind CSS**. Todo el contenido (
 - **Renderizado de Portable Text** con estilos propios para títulos, listas y citas.
 - **SEO**: `title` y `description` por página, Open Graph para compartir en LinkedIn y WhatsApp, URL canónica y `lang="es"`.
 - **Navegación responsive**: barra superior en escritorio y *dock* inferior en móvil, con *smooth scroll*.
-- Secciones: Hero · Trayectoria · Servicios · Habilidades · Proyectos · Blog · Contacto.
+- Secciones: Hero · Sectores · Servicios · Proceso · Trabajo · Stack · Escritos · Contacto.
+- Detalles: reloj en vivo con la hora de Colombia, aparición al hacer scroll, cinta animada y respeto a `prefers-reduced-motion`.
+- Datos fijos (contacto, servicios, proceso) en `src/data/site.js`; el resto viene de Sanity.
 
 ## Estructura
 
 ```
 src/
 ├── components/
-│   ├── home/        # Hero, Experience, Services, Skills, Projects, LatestPosts, Contact
+│   ├── home/        # Hero, Marquee, Services, Process, Projects, Stack, LatestPosts, Contact
+│   ├── blog/        # PostRow
 │   └── layouts/     # Navbar, Footer
 ├── layouts/Layout.astro   # <head> con SEO y Open Graph
 ├── pages/

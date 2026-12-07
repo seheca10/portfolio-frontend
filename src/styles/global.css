@@ -1,19 +1,31 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* ==========================================================================
+   Sistema visual: estudio de ingeniería editorial
+   Papel cálido, tinta negra y un único acento naranja señal.
+   ========================================================================== */
+@theme {
+  --color-paper: #f3f0e8;
+  --color-paper-2: #ebe6da;
+  --color-ink: #121110;
+  --color-ink-2: #2b2925;
+  --color-stone: #6f6a60;
+  --color-line: #d8d1c2;
+  --color-line-dark: #2e2c28;
+  --color-accent: #ff4a1c;
+  --color-accent-ink: #d93a10;
+
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
 
 :root {
-  /* Paleta: grafito azulado + azul cobalto */
-  --color-bg: #0a0d14;
-  --color-surface: #10141d;
-  --color-surface-light: #161b27;
-  --color-text: #e8ecf3;
-  --color-text-muted: #8f9bb0;
-  --color-primary: #4f7cff;
-  --color-primary-strong: #3a63e0;
-  --color-on-primary: #ffffff;
-  --color-border: #1d2433;
-
-  --container-width: 1240px;
+  --container-width: 1280px;
 }
 
 *,
@@ -24,22 +36,17 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-
-  font-family:
-    "Inter Variable",
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -58,48 +65,132 @@ textarea {
   font: inherit;
 }
 
-.container {
-  width: min(
-    var(--container-width),
-    calc(100% - 48px)
-  );
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
 
+.container {
+  width: min(var(--container-width), calc(100% - 40px));
   margin-inline: auto;
 }
 
-::selection {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+@media (min-width: 768px) {
+  .container {
+    width: min(var(--container-width), calc(100% - 80px));
+  }
 }
 
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'cv11', 'ss01';
-}
-
-/* Fondo con un resplandor sutil en la parte superior */
-body::before {
+/* Textura de grano muy sutil sobre el papel */
+body::after {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 60;
   pointer-events: none;
-  background: radial-gradient(1200px 600px at 70% -10%, rgba(79, 124, 255, 0.10), transparent 60%);
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Armoniza las ilustraciones (verde neón) con la paleta azul:
-   escala de grises + capa de color en modo 'color' conserva luces y sombras */
-.img-tint {
-  filter: grayscale(1) contrast(1.08) brightness(0.95);
+/* Etiqueta tipo ficha técnica */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.tint-wrap::after {
+/* Subrayado animado para enlaces editoriales */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* Aparición al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cinta de sectores */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+/* Punto de estado "disponible" */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.status-dot::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--color-primary), #7c5cff);
-  mix-blend-mode: color;
-  opacity: 0.9;
-  pointer-events: none;
+  border-radius: 9999px;
+  background: inherit;
+  animation: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .status-dot::after { animation: none; }
+}
+
+/* Contenido de artículos (Portable Text) */
+.prose-editorial h1,
+.prose-editorial h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin: 2.75rem 0 1rem;
+}
+.prose-editorial h1 { font-size: 2.6rem; }
+.prose-editorial h2 { font-size: 2.1rem; }
+.prose-editorial h3 {
+  font-size: 1.2rem;
+  font-weight: 650;
+  margin: 2rem 0 0.75rem;
+  color: var(--color-ink);
+}
+.prose-editorial p,
+.prose-editorial li {
+  font-size: 1.075rem;
+  line-height: 1.8;
+  color: var(--color-ink-2);
+}
+.prose-editorial p { margin: 0 0 1.4rem; }
+.prose-editorial strong { font-weight: 650; color: var(--color-ink); }
+.prose-editorial ul,
+.prose-editorial ol { padding-left: 1.4rem; margin: 1rem 0 1.75rem; }
+.prose-editorial ul { list-style: disc; }
+.prose-editorial ol { list-style: decimal; }
+.prose-editorial li { margin-bottom: 0.6rem; }
+.prose-editorial li::marker { color: var(--color-accent); }
+.prose-editorial a { color: var(--color-accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.prose-editorial blockquote {
+  border-left: 2px solid var(--color-accent);
+  padding-left: 1.25rem;
+  margin: 2rem 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--color-ink);
 }
