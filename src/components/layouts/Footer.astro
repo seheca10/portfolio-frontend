@@ -8,7 +8,7 @@ const socialLinks = [
 ];
 ---
 
-<footer class="relative border-t border-white/10 bg-[#0b0b0b] py-8 text-white overflow-hidden">
+<footer class="relative border-t border-white/10 bg-[var(--color-surface)] py-8 text-white overflow-hidden">
   <!-- GRID DE FONDO DECORATIVO -->
   <div
     class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:4rem_4rem]"
@@ -22,7 +22,7 @@ const socialLinks = [
         <span class="text-base font-bold tracking-tight text-white">
           Sebastian Henao Cardona
         </span>
-        <p class="text-xs text-[var(--color-text-muted,#9ca3af)]">
+        <p class="text-xs text-[var(--color-text-muted)]">
           © {currentYear} • Desarrollado con Astro & Tailwind CSS
         </p>
       </div>
@@ -45,7 +45,7 @@ const socialLinks = [
       <!-- BOTÓN SCROLL AL INICIO -->
       <a
         href="#top"
-        class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted,#9ca3af)] transition-colors duration-200 hover:text-[var(--color-primary)]"
+        class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors duration-200 hover:text-[var(--color-primary)]"
       >
         <span>Volver arriba</span>
         <span class="text-sm">↑</span>

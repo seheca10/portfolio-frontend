@@ -17,13 +17,13 @@ const sectionTitle = 'Proyectos Destacados';
     <!-- ENCABEZADO DE SECCIÓN -->
     <div class="mb-14 lg:mb-20">
       <div class="flex items-center gap-3 mb-4">
-        <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] animate-pulse"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)]"></span>
         <span class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
           Portafolio & Trabajos
         </span>
       </div>
 
-      <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.05em] text-white">
+      <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.035em] text-white">
         {sectionTitle}
       </h2>
     </div>
@@ -31,16 +31,16 @@ const sectionTitle = 'Proyectos Destacados';
     <!-- GRID DE CARDS DE PROYECTOS -->
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {projects?.map((proj) => (
-        <article class="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0b0b]/80 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--color-primary)]/40 hover:bg-[#0b0b0b] hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+        <article class="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[var(--color-surface)]/80 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-surface)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
           
           <div>
             <!-- IMAGEN DE PREVISUALIZACIÓN (Opcional si proj.image existe) -->
             {proj.image && (
-              <div class="relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-white/5 aspect-video">
+              <div class="tint-wrap relative mb-5 overflow-hidden rounded-xl border border-white/10 bg-white/5 aspect-video">
                 <img 
                   src={urlFor(proj.image)} 
                   alt={proj.title} 
-                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  class="img-tint h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
@@ -54,7 +54,7 @@ const sectionTitle = 'Proyectos Destacados';
             </div>
 
             <!-- DESCRIPCIÓN -->
-            <p class="text-sm font-normal leading-relaxed text-[var(--color-text-muted,#9ca3af)] mb-6">
+            <p class="text-sm font-normal leading-relaxed text-[var(--color-text-muted)] mb-6">
               {proj.description}
             </p>
           </div>

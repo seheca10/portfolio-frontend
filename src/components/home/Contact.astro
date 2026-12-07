@@ -17,18 +17,18 @@ const channels = [
 
 <section id="contact" class="relative py-20 lg:py-28 overflow-hidden">
   <div class="container relative z-10 mx-auto px-4">
-    <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0b]/80 p-8 md:p-12 lg:p-16 backdrop-blur-md">
+    <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-[var(--color-surface)]/80 p-8 md:p-12 lg:p-16 backdrop-blur-md">
       <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[var(--color-primary)]/10 blur-3xl"></div>
 
       <div class="relative grid gap-12 lg:grid-cols-2 lg:items-center">
         <div>
           <div class="flex items-center gap-3 mb-4">
-            <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] animate-pulse"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)]"></span>
             <span class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
               Contacto
             </span>
           </div>
-          <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.05em] text-white">
+          <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.035em] text-white">
             Hablemos de tu proyecto
           </h2>
           <p class="mt-6 max-w-xl text-base md:text-lg leading-7 text-[var(--color-text-muted)]">
@@ -38,7 +38,7 @@ const channels = [
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            class="group mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-3.5 text-base font-semibold !text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(184,255,53,0.3)]"
+            class="group mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-3.5 text-base font-semibold !text-[var(--color-on-primary)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(79,124,255,0.28)]"
           >
             <span>Agendar conversación</span>
             <span class="text-lg leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>

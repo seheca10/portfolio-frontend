@@ -18,14 +18,14 @@ const valueProp = experience?.valueProposition;
     <!-- ENCABEZADO DE SECCIÓN -->
     <div class="mb-12 lg:mb-16">
       <div class="flex items-center gap-3 mb-4">
-        <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] animate-pulse"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)]"></span>
         <span class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
           Trayectoria & Enfoque
         </span>
       </div>
 
       <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-        <h2 class="lg:col-span-8 text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.05em] text-white">
+        <h2 class="lg:col-span-8 text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.035em] text-white">
           {title}
         </h2>
 
@@ -46,7 +46,7 @@ const valueProp = experience?.valueProposition;
     </div>
 
     <!-- PROPUESTA DE VALOR MAIN CARD (Glassmorphism + Neon Blur) -->
-    <div class="relative rounded-3xl border border-white/10 bg-[#0b0b0b]/80 p-8 md:p-12 lg:p-14 backdrop-blur-md shadow-2xl overflow-hidden group hover:border-[var(--color-primary)]/40 transition-all duration-500">
+    <div class="relative rounded-3xl border border-white/10 bg-[var(--color-surface)]/80 p-8 md:p-12 lg:p-14 backdrop-blur-md shadow-2xl overflow-hidden group hover:border-[var(--color-primary)]/40 transition-all duration-500">
       
       <!-- Aura Neón de Fondo -->
       <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[var(--color-primary)]/10 blur-3xl pointer-events-none group-hover:bg-[var(--color-primary)]/20 transition-all duration-500"></div>
@@ -63,7 +63,7 @@ const valueProp = experience?.valueProposition;
       </div>
 
       <!-- Texto Principal procedente de Sanity -->
-      <p class="text-lg md:text-xl lg:text-2xl font-normal leading-relaxed text-slate-200 max-w-5xl whitespace-pre-line">
+      <p class="text-lg md:text-xl lg:text-2xl font-normal leading-relaxed text-[var(--color-text)] max-w-5xl whitespace-pre-line">
         {valueProp}
       </p>
 

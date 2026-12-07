@@ -25,7 +25,7 @@ const image = profile?.profileImage;
         <!-- EYEBROW -->
         <div class="mb-6 flex items-center gap-3 lg:mb-10">
           <span
-            class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_16px_var(--color-primary)] animate-pulse"
+            class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)]"
           ></span>
           <span
             class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]"
@@ -37,19 +37,19 @@ const image = profile?.profileImage;
         <!-- TITLE -->
         <h1
           aria-label={`Hola, soy ${profile?.name ?? "Sebastian Henao Cardona"}`}
-          class="max-w-[900px] font-bold leading-[0.82] tracking-[-0.075em]"
+          class="max-w-[900px] font-bold leading-[0.82] tracking-[-0.045em]"
         >
           <!-- I'M + FIRST NAME -->
           <span class="mb-3 block text-[clamp(1.5rem,2.6vw,2.4rem)] font-semibold leading-none tracking-[-0.03em] text-[var(--color-text)]">
             Hola, soy
           </span>
-          <span class="block text-[clamp(3.5rem,7vw,6.5rem)] text-[var(--color-primary)]">
+          <span class="block text-[clamp(3.5rem,7vw,6.5rem)] text-[var(--color-text)]">
             {firstName}
           </span>
 
           <!-- LAST NAME -->
           <span
-            class="block text-[clamp(3.5rem,7vw,5.5rem)] text-[var(--color-primary)]"
+            class="block text-[clamp(3.5rem,7vw,5.5rem)] bg-gradient-to-r from-[var(--color-primary)] to-[#8fb0ff] bg-clip-text text-transparent pb-2"
           >
             {lastName}
           </span>
@@ -57,7 +57,7 @@ const image = profile?.profileImage;
 
         <!-- PROFESSION -->
         <span
-          class="mt-4 block text-[clamp(2rem,4vw,3.7rem)] leading-[0.95] tracking-[-0.055em] text-[var(--color-text)]"
+          class="mt-4 block text-[clamp(1.6rem,3vw,2.6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[var(--color-text-muted)]"
         >
           {profile?.role}
         </span>
@@ -75,7 +75,7 @@ const image = profile?.profileImage;
           <a
             href="https://wa.me/573024264291?text=Hola%20Sebasti%C3%A1n%2C%20vi%20tu%20portafolio%20y%20me%20encantar%C3%ADa%20conversar%20contigo%20para%20desarrollar%20un%20proyecto%20web%20que%20impulse%20mi%20negocio."
             target="_blank"
-            class="group inline-flex items-center justify-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-3.5 text-base font-semibold !text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(184,255,53,0.3)]"
+            class="group inline-flex items-center justify-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-3.5 text-base font-semibold !text-[var(--color-on-primary)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(79,124,255,0.28)]"
           >
             <span>Conversemos</span>
             <span
@@ -128,10 +128,10 @@ const image = profile?.profileImage;
 
           <!-- Accent Neon Dots -->
           <span
-            class="absolute right-4 top-12 z-20 h-3.5 w-3.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_20px_var(--color-primary)]"
+            class="absolute right-4 top-12 z-20 h-3.5 w-3.5 rounded-full bg-[var(--color-primary)]"
           ></span>
           <span
-            class="absolute left-8 bottom-24 z-20 h-2 w-2 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] opacity-70"
+            class="absolute left-8 bottom-24 z-20 h-2 w-2 rounded-full bg-[var(--color-primary)] opacity-70"
           ></span>
 
           <!-- PHOTO INTEGRATION -->

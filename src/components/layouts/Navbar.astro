@@ -15,13 +15,13 @@ const navItems = [
 <header class="fixed left-0 top-0 z-50 w-full">
   <div class="container pt-4 lg:pt-6">
     <div
-      class="flex items-center justify-between rounded-full border border-white/10 bg-[#0b0b0b]/80 px-6 py-3.5 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300"
+      class="flex items-center justify-between rounded-full border border-white/10 bg-[var(--color-surface)]/80 px-6 py-3.5 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all duration-300"
     >
       <!-- LOGO -->
       <a
         href="/"
         id="logo-link"
-        class="text-[19px] font-bold tracking-[-0.05em] text-white transition-opacity hover:opacity-80"
+        class="text-[19px] font-bold tracking-[-0.035em] text-white transition-opacity hover:opacity-80"
       >
         {name}<span class="text-[var(--color-primary)]">.</span>
       </a>
@@ -49,7 +49,7 @@ const navItems = [
       <a
         href="https://wa.me/573024264291?text=Hola%20Sebasti%C3%A1n%2C%20vi%20tu%20portafolio%20y%20me%20encantar%C3%ADa%20conversar%20contigo%20para%20desarrollar%20un%20proyecto%20web%20que%20impulse%20mi%20negocio."
         target="_blank"
-        class="nav-link group inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-2 md:px-6 md:py-2.5 text-xs md:text-sm font-bold !text-black transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(184,255,53,0.35)]"
+        class="nav-link group inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-2 md:px-6 md:py-2.5 text-xs md:text-sm font-bold !text-[var(--color-on-primary)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(79,124,255,0.28)]"
       >
         <span>Conversemos</span>
         <span class="text-base leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -62,7 +62,7 @@ const navItems = [
 
 <!-- BARRA DOCK INFERIOR (Móvil) -->
 <div class="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 md:hidden w-[92%] max-w-md">
-  <nav class="flex items-center justify-around rounded-full border border-white/10 bg-[#0b0b0b]/90 px-3 py-2.5 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.8)]">
+  <nav class="flex items-center justify-around rounded-full border border-white/10 bg-[var(--color-surface)]/90 px-3 py-2.5 backdrop-blur-xl shadow-[0_10px_35px_rgba(0,0,0,0.8)]">
     {navItems.filter((item) => !item.desktopOnly).map((item) => (
       <a
         href={item.href}

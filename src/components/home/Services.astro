@@ -59,13 +59,13 @@ const services = [
   <div class="container relative z-10 mx-auto px-4">
     <div class="mb-14 lg:mb-20 max-w-3xl">
       <div class="flex items-center gap-3 mb-4">
-        <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] animate-pulse"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)]"></span>
         <span class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
           Servicios
         </span>
       </div>
 
-      <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.05em] text-white">
+      <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.035em] text-white">
         Cómo puedo ayudarte
       </h2>
       <p class="mt-6 text-base md:text-lg leading-7 text-[var(--color-text-muted)]">
@@ -75,7 +75,7 @@ const services = [
 
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {services.map((service) => (
-        <article class="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0b0b]/80 p-6 lg:p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--color-primary)]/40 hover:bg-[#0b0b0b] hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+        <article class="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[var(--color-surface)]/80 p-6 lg:p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-surface)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
           <div>
             <span class="text-xs font-bold tracking-[0.2em] text-[var(--color-primary)]">{service.tag}</span>
             <h3 class="mt-3 text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[var(--color-primary)]">
