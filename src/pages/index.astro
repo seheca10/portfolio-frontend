@@ -1,42 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/layouts/Navbar.astro'
-import Hero from '../components/home/Hero.astro'
-import Experience from '../components/home/Experience.astro'
-import Skills from '../components/home/Skills.astro'
-import Projects from '../components/home/Projects.astro'
-
-import { getProfile } from '../utils/sanity.js'
-import { getExperience } from '../utils/sanity.js'
-import { getSkills } from '../utils/sanity.js'
-import { getProjects } from '../utils/sanity.js'
-import { getPosts } from '../utils/sanity.js'
-import LatestPosts from '../components/home/LatestPosts.astro'
 import Footer from '../components/layouts/Footer.astro'
+import Hero from '../components/home/Hero.astro'
+import Marquee from '../components/home/Marquee.astro'
+import Services from '../components/home/Services.astro'
+import Process from '../components/home/Process.astro'
+import Projects from '../components/home/Projects.astro'
+import Producto from '../components/home/Producto.astro'
+import Stack from '../components/home/Stack.astro'
+import LatestPosts from '../components/home/LatestPosts.astro'
+import Contact from '../components/home/Contact.astro'
 
-const profile = await getProfile()
-const experience = await getExperience()
-const skills = await getSkills()
-const projects = await getProjects()
-const posts = await getPosts()
+import { getProfile, getSkills, getProjects, getPosts } from '../utils/sanity.js'
+
+const [profile, skills, projects, posts] = await Promise.all([
+  getProfile(),
+  getSkills(),
+  getProjects(),
+  getPosts(),
+])
 ---
 
 <Layout>
-  <Navbar name={profile.name}/>
-
+  <Navbar />
   <main>
     <Hero profile={profile} />
-
-	<Experience experience={experience} />
-
-	<Skills skills={skills} />
-
-  <Projects projects={projects} />
-
-  <LatestPosts posts={posts} />
-
+    <Marquee />
+    <Services />
+    <Process />
+    <Projects projects={projects} />
+    <Producto />
+    <Stack skills={skills} />
+    {posts?.length > 0 && <LatestPosts posts={posts} />}
+    <Contact profile={profile} />
   </main>
-
   <Footer />
-
 </Layout>

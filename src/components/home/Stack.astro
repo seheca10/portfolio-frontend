@@ -1,0 +1,83 @@
+---
+import SectionHead from './SectionHead.astro'
+import Icon from '../Icon.astro'
+import { YEARS } from '../../data/site.js'
+import { colorDe, tintaSobre } from '../../data/iconos.js'
+
+const { skills } = Astro.props
+const categories = skills?.categories ?? []
+
+// Línea de tiempo: desde que empecé hasta hoy
+const hoy = new Date().getFullYear()
+const inicio = hoy - YEARS
+const anios = Array.from({ length: YEARS + 1 }, (_, i) => inicio + i)
+const pct = (y) => ((y - inicio) / (YEARS + 1)) * 100
+
+// Nunca más años en una herramienta que la experiencia total
+const desde = (n) => hoy - Math.min(Math.max(Number(n) || 1, 1), YEARS)
+---
+
+<section id="stack" class="border-t border-line bg-paper-2/60 py-24 lg:py-36">
+  <div class="container">
+    <SectionHead
+      index="05"
+      label="Stack"
+      title="Herramientas que <em class='text-accent'>domino.</em>"
+      intro={`Elijo la tecnología según el problema, no al revés. Cada barra muestra desde qué año uso esa herramienta en proyectos reales, de ${inicio} a hoy.`}
+    />
+
+    <div class="reveal mt-16 overflow-hidden rounded-[28px] border border-line bg-paper lg:mt-24">
+      <!-- Eje de años -->
+      <div class="grid grid-cols-[minmax(0,11.5rem)_1fr] border-b border-line sm:grid-cols-[15rem_1fr]">
+        <div class="border-r border-line px-5 py-4 text-sm font-medium text-stone sm:px-7">Herramienta</div>
+        <div class="relative h-full">
+          {anios.map((y, i) => (
+            <span
+              class:list={['absolute top-1/2 -translate-y-1/2 font-mono text-[0.7rem] text-stone', i % 2 === 1 && 'hidden sm:inline']}
+              style={`left: calc(${pct(y)}% + 6px)`}
+            >
+              {y === hoy ? 'Hoy' : `'${String(y).slice(2)}`}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {categories.map((cat) => (
+        <div class="border-b border-line last:border-b-0">
+          <p class="bg-paper-2/70 px-5 py-2.5 text-sm font-semibold sm:px-7">{cat.title}</p>
+          <ul>
+            {[...(cat.skillsList ?? [])]
+              .sort((a, b) => desde(a.experienceYears) - desde(b.experienceYears))
+              .map((s) => {
+                const color = colorDe(s.name)
+                const y0 = desde(s.experienceYears)
+                const n = hoy - y0
+                return (
+                  <li class="group grid grid-cols-[minmax(0,11.5rem)_1fr] border-t border-line/70 sm:grid-cols-[15rem_1fr]">
+                    <div class="flex items-center gap-3 border-r border-line px-5 py-3 sm:px-7">
+                      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" style={`background:${color};color:${tintaSobre(color)}`}>
+                        <Icon name={s.name} class="h-[18px] w-[18px]" />
+                      </span>
+                      <span class="truncate text-[0.95rem] font-medium" title={s.name}>{s.name}</span>
+                    </div>
+                    <div class="relative">
+                      <!-- Guías de cada año -->
+                      {anios.slice(1).map((y) => (
+                        <span class="absolute inset-y-0 w-px bg-line/60" style={`left:${pct(y)}%`}></span>
+                      ))}
+                      <span
+                        class="absolute top-1/2 flex h-7 -translate-y-1/2 items-center justify-end rounded-full pr-2.5 text-[0.72rem] font-semibold transition-[filter] group-hover:brightness-110"
+                        style={`left:${pct(y0)}%; right:6px; background:${color}; color:${tintaSobre(color)}`}
+                      >
+                        {n} {n === 1 ? 'año' : 'años'}
+                      </span>
+                    </div>
+                  </li>
+                )
+              })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

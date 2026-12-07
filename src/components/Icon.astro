@@ -1,0 +1,43 @@
+---
+// Iconos de marca (simple-icons) y unos pocos dibujados a mano.
+import { iconoDe } from '../data/iconos.js'
+
+const { name = '', class: cls = 'h-5 w-5', title } = Astro.props
+const key = name.toLowerCase()
+const icon = iconoDe(name)
+---
+
+{icon ? (
+  <svg class={cls} viewBox="0 0 24 24" fill="currentColor" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'}>
+    <path d={icon.path} />
+  </svg>
+) : key.includes('linkedin') ? (
+  <svg class={cls} viewBox="0 0 24 24" aria-hidden="true">
+    <mask id="li-mask">
+      <rect width="24" height="24" fill="white" />
+      <circle cx="7" cy="6.9" r="1.75" fill="black" />
+      <rect x="5.35" y="9.6" width="3.3" height="9.6" fill="black" />
+      <path d="M10.8 9.6h3.1v1.35c.5-.9 1.65-1.65 3.15-1.65 2.75 0 3.35 1.75 3.35 4.05v5.85h-3.2v-5.1c0-1.25-.25-2.25-1.55-2.25s-1.75 1-1.75 2.25v5.1h-3.1z" fill="black" />
+    </mask>
+    <rect width="24" height="24" rx="3.5" fill="currentColor" mask="url(#li-mask)" />
+  </svg>
+) : key.includes('mail') || key.includes('correo') ? (
+  <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+    <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+  </svg>
+) : key.includes('aws') ? (
+  <svg class={cls} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <text x="12" y="13.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="9.5">aws</text>
+    <path d="M4.5 16.6c4.6 2.6 10.4 2.6 15 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    <path d="m17.6 15.4 2.4 1-1.1 2.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+) : key.includes('cafe') ? (
+  <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 10h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" />
+    <path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16" />
+    <path d="M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3" />
+  </svg>
+) : (
+  <span class={`${cls} inline-flex items-center justify-center font-semibold`} aria-hidden="true">{name.slice(0, 1)}</span>
+)}
