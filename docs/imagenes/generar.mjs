@@ -235,7 +235,106 @@ function portada() {
     ${papeles}${flecha}${tablero}`)
 }
 
+/* ---------- 5. Facilcita: agenda en línea ---------- */
+function facilcita() {
+  const profes = [
+    { n: 'Carlos', c: C.ink },
+    { n: 'Valentina', c: C.accent },
+    { n: 'Laura', c: C.stone },
+  ]
+  const x0 = 110
+  const y0 = 120
+  const pw = 1010
+  const ph = 700
+  let cal = sombra(`<rect x="${x0}" y="${y0}" width="${pw}" height="${ph}" rx="30" fill="x"/>`, 18, 22, 0.16)
+  cal += `<rect x="${x0}" y="${y0}" width="${pw}" height="${ph}" rx="30" fill="${C.white}"/>`
+  cal += texto(x0 + 44, y0 + 70, 'Calendario', { size: 34, weight: 700 })
+  cal += texto(x0 + 44, y0 + 106, 'Jueves, citas de hoy', { size: 20, fill: C.stone })
+  ;['Día', 'Semana', 'Mes'].forEach((t, i) => {
+    const bx = x0 + pw - 400 + i * 110
+    cal += `<rect x="${bx}" y="${y0 + 46}" width="96" height="40" rx="20" fill="${i === 0 ? C.ink : C.paper2}"/>`
+    cal += texto(bx + 48, y0 + 72, t, { size: 17, weight: 600, fill: i === 0 ? C.white : C.ink2, anchor: 'middle' })
+  })
+  const gx = x0 + 120
+  const gy = y0 + 220
+  const colW = (pw - 160) / 3
+  const rowH = 92
+  profes.forEach((p, i) => {
+    const cx = gx + i * colW
+    cal += `<circle cx="${cx + 30}" cy="${gy - 54}" r="22" fill="${p.c}"/>`
+    cal += texto(cx + 30, gy - 47, p.n[0], { size: 20, weight: 700, fill: C.white, anchor: 'middle' })
+    cal += texto(cx + 64, gy - 46, p.n, { size: 22, weight: 600 })
+  })
+  ;['09:00', '10:00', '11:00', '12:00', '13:00'].forEach((h, r) => {
+    const y = gy + r * rowH
+    cal += `<rect x="${x0 + 30}" y="${y}" width="${pw - 60}" height="1.5" fill="${C.line}"/>`
+    cal += texto(x0 + 44, y + 30, h, { size: 18, fill: C.stone })
+  })
+  // [columna, fila de inicio, duración en filas, estilo, servicio]
+  const citas = [
+    [0, 0, 1, 'ink', 'Corte + barba'],
+    [0, 1.5, 1, 'soft', 'Corte'],
+    [0, 3, 1, 'ink', 'Barba'],
+    [1, 0.5, 1, 'accent', 'Limpieza facial'],
+    [1, 2, 1.5, 'line', 'Espacio libre'],
+    [2, 0, 1, 'soft', 'Consulta'],
+    [2, 1.5, 1, 'ink', 'Valoración'],
+    [2, 3, 1, 'accent', 'Control'],
+  ]
+  citas.forEach(([col, r0, dur, est, serv]) => {
+    const x = gx + col * colW + 6
+    const y = gy + r0 * rowH + 8
+    const w = colW - 24
+    const h = dur * rowH - 16
+    const fill = { ink: C.ink, accent: C.accent, soft: C.accentSoft }[est]
+    const fg = est === 'soft' ? C.ink : C.white
+    if (est === 'line') {
+      cal += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="none" stroke="${C.stone}" stroke-width="2" stroke-dasharray="8 8"/>`
+      cal += texto(x + 20, y + 34, serv, { size: 19, weight: 600, fill: C.stone })
+    } else {
+      cal += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${fill}"/>`
+      cal += texto(x + 20, y + 34, serv, { size: 19, weight: 600, fill: fg })
+      cal += `<rect x="${x + 20}" y="${y + 50}" width="${w * 0.42}" height="9" rx="4.5" fill="${fg}" opacity=".45"/>`
+    }
+  })
+
+  // Teléfono del cliente eligiendo la hora
+  const pantalla = (w) => {
+    let t = texto(30, 100, 'Elige la hora', { size: 30, weight: 700 })
+    t += texto(30, 134, 'Paso 4 de 4', { size: 19, fill: C.stone })
+    const bw = (w - 76) / 2
+    ;['14:30', '15:30', '16:30', '17:30', '18:00', '18:30'].forEach((h, i) => {
+      const bx = 30 + (i % 2) * (bw + 16)
+      const by = 170 + Math.floor(i / 2) * 84
+      const sel = i === 1
+      t += `<rect x="${bx}" y="${by}" width="${bw}" height="64" rx="18" fill="${sel ? C.ink : C.paper2}"/>`
+      t += texto(bx + bw / 2, by + 41, h, { size: 22, weight: 600, fill: sel ? C.white : C.ink, anchor: 'middle' })
+    })
+    t += `<rect x="30" y="440" width="${w - 60}" height="110" rx="20" fill="${C.paper}"/>`
+    t += texto(54, 484, 'Limpieza facial', { size: 21, weight: 600 })
+    t += texto(54, 518, 'con Valentina, 15:30', { size: 18, fill: C.stone })
+    t += `<rect x="30" y="${640}" width="${w - 60}" height="62" rx="31" fill="${C.accent}"/>`
+    t += texto(w / 2, 679, 'Confirmar reserva', { size: 21, weight: 600, fill: C.white, anchor: 'middle' })
+    return t
+  }
+
+  // Correo de confirmación
+  const correo = `<g transform="translate(230 770) rotate(-4)">
+    ${sombra('<rect width="440" height="150" rx="24" fill="x"/>', 14, 16, 0.2)}
+    <rect width="440" height="150" rx="24" fill="${C.white}" stroke="${C.line}" stroke-width="2"/>
+    ${check(62, 75, 26, C.accent, C.white)}
+    ${texto(110, 66, 'Cita confirmada', { size: 26, weight: 700 })}
+    ${texto(110, 102, 'Los detalles llegaron a tu correo', { size: 18, fill: C.stone })}
+  </g>`
+
+  return svg(`<rect width="${W}" height="${H}" fill="${C.paper2}"/>${grid(C.ink, 0.06)}
+    ${cal}
+    ${telefono({ x: 1090, y: 105, w: 400, h: 790, rot: 4, pantalla })}
+    ${correo}`)
+}
+
 mkdirSync('public/img', { recursive: true })
+writeFileSync('public/img/producto-facilcita.svg', facilcita())
 writeFileSync('public/img/caso-inventarios.svg', inventarios())
 writeFileSync('public/img/caso-terreno.svg', terreno())
 writeFileSync('public/img/caso-ecommerce.svg', ecommerce())

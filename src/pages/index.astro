@@ -7,6 +7,7 @@ import Marquee from '../components/home/Marquee.astro'
 import Services from '../components/home/Services.astro'
 import Process from '../components/home/Process.astro'
 import Projects from '../components/home/Projects.astro'
+import Producto from '../components/home/Producto.astro'
 import Stack from '../components/home/Stack.astro'
 import LatestPosts from '../components/home/LatestPosts.astro'
 import Contact from '../components/home/Contact.astro'
@@ -29,6 +30,7 @@ const [profile, skills, projects, posts] = await Promise.all([
     <Services />
     <Process />
     <Projects projects={projects} />
+    <Producto />
     <Stack skills={skills} />
     {posts?.length > 0 && <LatestPosts posts={posts} />}
     <Contact profile={profile} />
