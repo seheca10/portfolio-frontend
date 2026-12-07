@@ -1,95 +1,164 @@
 ---
-import { urlFor } from '../../utils/imageUrl.js'
 import { CONTACT, YEARS } from '../../data/site.js'
 
-const { profile } = Astro.props
-const image = profile?.profileImage
-const role = profile?.role || 'Ingeniero de Sistemas y Telecomunicaciones'
-
-const facts = [
-  { k: 'Experiencia', v: `+${YEARS} años construyendo software` },
-  { k: 'Especialidad', v: 'Plataformas a medida e integraciones' },
-  { k: 'Stack', v: 'Laravel · React Native · Astro · AWS' },
-  { k: 'Modalidad', v: 'Remoto para toda LatAm' },
+const espacios = [
+  { nombre: 'Sala comedor', papel: 'bien, piso sin rayones', estado: 'Bien', fotos: 3 },
+  { nombre: 'Cocina', papel: 'bien, falta 1 perilla', estado: 'Bien', fotos: 2 },
+  { nombre: 'Baño principal', papel: 'grieta pared ducha', estado: 'Con novedad', fotos: 4 },
+  { nombre: 'Habitación 1', papel: 'bien', estado: 'Bien', fotos: 2 },
 ]
 ---
 
-<section id="top" class="relative overflow-hidden">
-  <div class="container pt-10 pb-16 lg:pt-14 lg:pb-24">
-    <!-- Ficha superior -->
-    <div class="reveal eyebrow flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 text-stone">
-      <span>Portafolio · Edición {new Date().getFullYear()}</span>
-      <span class="hidden sm:inline">{role}</span>
-      <span>{CONTACT.location} · <span data-clock>--:--</span> COT</span>
+<section id="inicio" class="container grid items-center gap-14 pb-20 pt-12 lg:grid-cols-12 lg:gap-12 lg:pb-28 lg:pt-20">
+  <div class="lg:col-span-5">
+    <h1 class="display text-[clamp(3.4rem,7vw,6.2rem)]">
+      Paso a software lo que tu empresa todavía hace en papel.
+    </h1>
+    <p class="mt-7 max-w-[34rem] text-lg leading-relaxed text-grafito">
+      Soy Sebastian Henao, ingeniero de sistemas en Manizales. Hace {YEARS} años construyo sistemas a la medida para inmobiliarias, distribuidoras y comercios: inventarios, ventas en campo, tiendas en línea e integraciones con su ERP.
+    </p>
+    <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+      <a
+        href={CONTACT.whatsapp()}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-[6px] bg-tinta px-6 py-3.5 font-medium !text-papel transition-colors hover:bg-tinta-2"
+      >
+        Escribirme por WhatsApp
+      </a>
+      <a href="#casos" class="enlace font-medium">Ver casos</a>
     </div>
+  </div>
 
-    <div class="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-      <!-- Titular -->
-      <div class="lg:col-span-8">
-        <h1 class="reveal font-display text-[clamp(3.1rem,7.4vw,7.6rem)] leading-[0.92] tracking-[-0.02em]">
-          Convierto procesos manuales en <em class="text-accent">software</em> que hace crecer tu empresa.
-        </h1>
+  <!-- Demo: el acta de entrega en papel y la misma acta en el sistema -->
+  <div class="lg:col-span-7">
+    <div class="demo" data-estado="papel" id="demo">
+      <div class="demo-hoja">
+        <!-- PAPEL -->
+        <figure class="demo-papel papel-continuo perforado relative overflow-hidden rounded-[3px] px-7 pb-8 pt-6 shadow-[0_1px_0_#cfd9cb,0_18px_40px_-24px_rgba(28,40,104,0.45)] sm:px-14" aria-label="Acta de entrega en papel, llenada a mano">
+          <!-- Mancha de café: esto es Manizales -->
+          <svg class="pointer-events-none absolute hidden sm:block -right-10 top-[36%] h-36 w-36 opacity-[0.16]" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#6b4a2b" stroke-width="5" stroke-dasharray="180 12 40 8" />
+            <circle cx="50" cy="50" r="33" fill="none" stroke="#6b4a2b" stroke-width="1.5" opacity=".6" />
+          </svg>
 
-        <p class="reveal mt-8 max-w-xl text-lg leading-relaxed text-ink-2 lg:mt-10">
-          Soy <strong class="font-semibold text-ink">{profile?.name ?? 'Sebastian Henao Cardona'}</strong>. Diseño y construyo plataformas web, apps móviles, integraciones con ERPs y automatizaciones con IA para empresas que ya no caben en Excel.
-        </p>
+          <div class="flex items-baseline justify-between border-b-2 border-tinta/70 pb-2 text-[0.8rem] font-semibold tracking-wide text-tinta/80">
+            <span>ACTA DE ENTREGA DE INMUEBLE</span>
+            <span>N.º 0147</span>
+          </div>
 
-        <div class="reveal mt-9 flex flex-wrap items-center gap-3">
-          <a
-            href={CONTACT.whatsapp()}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-base font-medium !text-white transition-colors hover:bg-ink"
-          >
-            Cuéntame tu proyecto
-            <span class="transition-transform group-hover:translate-x-1">→</span>
-          </a>
-          <a
-            href="#trabajo"
-            class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-4 text-base font-medium transition-colors hover:border-ink hover:bg-ink hover:!text-paper"
-          >
-            Ver casos
-          </a>
-        </div>
-      </div>
+          <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 text-sm text-tinta/70">
+            <dt class="py-2">Inmueble</dt>
+            <dd class="font-hand text-[1.55rem] leading-[2.25rem] text-tinta-2">Apto 302, Torre B</dd>
+            <dt class="py-2">Arrendataria</dt>
+            <dd class="font-hand text-[1.55rem] leading-[2.25rem] text-tinta-2">Laura Gómez</dd>
+          </dl>
 
-      <!-- Retrato -->
-      <figure class="reveal lg:col-span-4 lg:pt-4">
-        <div class="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-[28px] bg-accent">
-          <!-- Retícula técnica sobre el bloque de color -->
-          <div class="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(to_right,rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:44px_44px]"></div>
-          <span class="eyebrow absolute left-5 top-5 z-10 rounded-full bg-paper/90 px-3 py-1.5 text-ink">
-            ● Disponible
+          <table class="mt-2 w-full text-left text-sm text-tinta/70">
+            <thead>
+              <tr class="border-b border-tinta/40">
+                <th class="py-1.5 font-medium">Espacio</th>
+                <th class="py-1.5 font-medium">Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {espacios.map((e) => (
+                <tr>
+                  <td class="w-[42%] py-0 align-middle leading-[2.25rem]">{e.nombre}</td>
+                  <td class:list={['font-hand text-[1.5rem] leading-[2.25rem]', e.estado === 'Con novedad' ? 'text-sello' : 'text-tinta-2']}>
+                    {e.estado === 'Con novedad' ? <span><s class="opacity-60">bien</s> {e.papel}</span> : e.papel}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div class="mt-4 flex items-end justify-between gap-6 text-sm text-tinta/70">
+            <div>
+              <svg class="h-14 w-44 text-tinta-2" viewBox="0 0 180 56" fill="none" aria-hidden="true">
+                <path d="M6 38c10-18 18-26 22-22s-8 24-2 26 14-30 22-28-4 22 4 22 10-16 18-16 2 14 10 12 8-10 16-8 20 8 40 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span class="block border-t border-tinta/50 pt-1">Firma arrendataria</span>
+            </div>
+            <span class="font-hand text-[1.5rem] text-tinta-2">Llaves: 3 juegos</span>
+          </div>
+        </figure>
+
+        <!-- DIGITAL -->
+        <figure class="demo-digital relative overflow-hidden rounded-[10px] border border-pauta bg-white shadow-[0_18px_40px_-24px_rgba(28,40,104,0.45)]" aria-label="La misma acta en el sistema">
+          <div class="flex items-center justify-between border-b border-pauta/70 bg-banda/60 px-6 py-3.5">
+            <p class="font-semibold">Inventario 0147, entrega</p>
+            <span class="rounded-[4px] bg-white px-2 py-0.5 text-sm text-grafito ring-1 ring-pauta">Apto 302, Torre B</span>
+          </div>
+
+          <div class="grid gap-x-8 gap-y-1 px-6 pt-4 text-sm sm:grid-cols-2">
+            <p><span class="text-grafito">Arrendataria:</span> Laura Gómez</p>
+            <p><span class="text-grafito">Fecha:</span> 14 de noviembre, 10:42 a. m.</p>
+          </div>
+
+          <ul class="mt-3 divide-y divide-pauta/50 border-y border-pauta/50 px-6 text-sm">
+            {espacios.map((e) => (
+              <li class="flex items-center justify-between gap-4 py-2.5">
+                <span class="font-medium">{e.nombre}</span>
+                <span class="flex items-center gap-3">
+                  <span class="text-grafito">{e.fotos} fotos</span>
+                  <span class:list={['rounded-[4px] px-2 py-0.5 text-xs font-medium', e.estado === 'Bien' ? 'bg-banda text-tinta' : 'bg-sello/10 text-sello']}>
+                    {e.estado}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <p class="mx-6 mt-4 rounded-[4px] border-l-[3px] border-sello bg-sello/5 px-3 py-2 text-sm">
+            Grieta en la pared de la ducha. Se creó la solicitud de reparación 0091.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 px-6 pb-6 pt-5 text-sm">
+            <div class="space-y-1">
+              <p>Laura Gómez firmó a las 10:58 a. m.</p>
+              <p>El propietario firmó a las 11:03 a. m.</p>
+            </div>
+            <span class="rounded-[6px] bg-tinta px-4 py-2 font-medium text-papel">Descargar PDF</span>
+          </div>
+
+          <span class="demo-sello pointer-events-none absolute bottom-6 right-8 rounded-[6px] border-[3px] border-sello px-3 py-1 text-lg font-bold tracking-wider text-sello" aria-hidden="true">
+            FIRMADA
           </span>
-          {image ? (
-            <img
-              src={urlFor(image).width(900).auto('format').url()}
-              alt={profile?.name || 'Sebastian Henao Cardona'}
-              class="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto object-contain object-bottom grayscale contrast-110"
-              fetchpriority="high"
-            />
-          ) : null}
-        </div>
-        <figcaption class="eyebrow mx-auto mt-4 flex max-w-[420px] justify-between text-stone">
-          <span>Fig. 01</span>
-          <span>Sebastian Henao Cardona</span>
-        </figcaption>
-      </figure>
+        </figure>
+      </div>
     </div>
 
-    <!-- Datos clave -->
-    <dl class="reveal mt-16 grid grid-cols-2 border-t border-line lg:mt-20 lg:grid-cols-4">
-      {facts.map((f, i) => (
-        <div class:list={[
-          'py-6 pr-4',
-          i % 2 === 1 && 'border-l border-line pl-4',
-          i > 1 && 'border-t border-line lg:border-t-0',
-          i > 0 && 'lg:border-l lg:pl-6',
-        ]}>
-          <dt class="eyebrow text-stone">{f.k}</dt>
-          <dd class="mt-2 text-base font-medium leading-snug">{f.v}</dd>
-        </div>
-      ))}
-    </dl>
+    <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+      <button
+        type="button"
+        id="demo-toggle"
+        aria-controls="demo"
+        aria-pressed="false"
+        class="rounded-[6px] border-2 border-tinta px-5 py-2.5 font-medium transition-colors hover:bg-tinta hover:text-papel"
+      >
+        Pasar a digital
+      </button>
+      <p id="demo-nota" class="text-sm text-grafito" aria-live="polite">
+        Así llega hoy un acta de entrega. Datos de ejemplo.
+      </p>
+    </div>
   </div>
 </section>
+
+<script>
+  const demo = document.getElementById('demo')
+  const btn = document.getElementById('demo-toggle')
+  const nota = document.getElementById('demo-nota')
+  btn?.addEventListener('click', () => {
+    const digital = demo?.dataset.estado !== 'digital'
+    if (demo) demo.dataset.estado = digital ? 'digital' : 'papel'
+    btn.setAttribute('aria-pressed', String(digital))
+    btn.textContent = digital ? 'Volver al papel' : 'Pasar a digital'
+    if (nota) {
+      nota.textContent = digital
+        ? 'La misma acta en el sistema: fotos, firmas, PDF y la reparación ya en curso.'
+        : 'Así llega hoy un acta de entrega. Datos de ejemplo.'
+    }
+  })
+</script>

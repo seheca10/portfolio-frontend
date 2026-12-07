@@ -8,73 +8,46 @@ import { CONTACT } from '../../data/site.js'
 
 export async function getStaticPaths() {
   const posts = await getPosts()
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
-  }))
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }))
 }
 
 const { post } = Astro.props
 const date = post?.publishedAt || post?._createdAt
-const dateLabel = date
+const fecha = date
   ? new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(date))
   : ''
 ---
 
-<Layout title={`${post?.title} · Sebastian Henao Cardona`} description={post?.excerpt} image={post?.image} type="article">
+<Layout title={`${post?.title}, por Sebastian Henao`} description={post?.excerpt} image={post?.image} type="article">
   <Navbar />
 
-  <main class="pb-24 pt-12 lg:pb-32 lg:pt-16">
-    <article>
-      <header class="container">
-        <a href="/blog" class="eyebrow link-underline text-stone">← Todos los artículos</a>
-
-        <div class="mx-auto mt-12 max-w-4xl text-center">
-          <p class="eyebrow text-stone">
-            {dateLabel}
-            {post?.categories?.length > 0 && <> · <span class="text-accent-ink">{post.categories.map((c) => c.categoryName).join(' · ')}</span></>}
-          </p>
-          <h1 class="mt-6 font-display text-[clamp(2.6rem,6vw,5.2rem)] leading-[1] tracking-[-0.015em]">
-            {post?.title}
-          </h1>
-          {post?.excerpt && (
-            <p class="mx-auto mt-8 max-w-2xl text-xl leading-relaxed text-ink-2">{post.excerpt}</p>
-          )}
-          <p class="eyebrow mt-8 text-stone">Por Sebastian Henao Cardona</p>
-        </div>
-      </header>
-
-      {post?.image && (
-        <div class="container mt-14">
-          <img src={post.image} alt="" class="mx-auto w-full max-w-5xl rounded-[28px]" />
-        </div>
-      )}
-
-      <div class="container">
-        <div class="prose-editorial mx-auto mt-16 max-w-2xl">
-          {post?.content && <PortableText value={post.content} />}
-        </div>
-      </div>
+  <main class="container py-14 lg:py-20">
+    <article class="mx-auto max-w-[44rem]">
+      <a href="/blog" class="enlace text-sm text-grafito">Volver al blog</a>
+      <h1 class="display mt-8 text-[clamp(2.6rem,5.6vw,4.4rem)]">{post?.title}</h1>
+      <p class="mt-5 text-grafito">
+        Por Sebastian Henao, <time datetime={date}>{fecha}</time>.
+      </p>
+      {post?.excerpt && <p class="mt-8 text-xl leading-relaxed">{post.excerpt}</p>}
     </article>
 
-    <!-- Cierre comercial del artículo -->
-    <aside class="container mt-20">
-      <div class="mx-auto flex max-w-4xl flex-col items-start justify-between gap-8 rounded-[28px] bg-ink p-8 text-paper md:flex-row md:items-center md:p-12">
-        <div>
-          <p class="eyebrow text-paper/60">¿Te identificas con este problema?</p>
-          <p class="mt-3 font-display text-[clamp(2rem,3.5vw,2.8rem)] leading-[1.05]">
-            Hablemos de tu <em class="text-accent">proyecto.</em>
-          </p>
-        </div>
-        <a
-          href={CONTACT.whatsapp(`Hola Sebastián, leí tu artículo "${post?.title}" y quiero conversar.`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group inline-flex shrink-0 items-center gap-3 rounded-full bg-accent px-7 py-4 font-medium !text-white transition-colors hover:bg-paper hover:!text-ink"
-        >
-          Escribir por WhatsApp <span class="transition-transform group-hover:translate-x-1">→</span>
-        </a>
-      </div>
+    {post?.image && <img src={post.image} alt="" class="mx-auto mt-12 w-full max-w-5xl rounded-[10px] border border-pauta/70" />}
+
+    <div class="articulo mx-auto mt-14 max-w-[44rem]">
+      {post?.content && <PortableText value={post.content} />}
+    </div>
+
+    <aside class="papel-continuo perforado mx-auto mt-16 max-w-[44rem] rounded-[10px] px-10 py-8 ring-1 ring-pauta">
+      <p class="display text-[2rem]">¿Tu empresa tiene un proceso así?</p>
+      <p class="mt-2 text-grafito">Cuéntamelo y te digo cómo lo resolvería.</p>
+      <a
+        href={CONTACT.whatsapp(`Hola Sebastián, leí «${post?.title}» y quiero contarte sobre un proceso de mi empresa.`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-5 inline-block rounded-[6px] bg-tinta px-5 py-3 font-medium !text-papel hover:bg-tinta-2"
+      >
+        Escribirme por WhatsApp
+      </a>
     </aside>
   </main>
 

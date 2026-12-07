@@ -9,8 +9,8 @@ Sitio estático construido con **Astro** y **Tailwind CSS**. Todo el contenido (
 | Capa | Tecnología |
 |---|---|
 | Framework | Astro 7 (SSG) |
-| Estilos | Tailwind CSS 4 con tokens en `@theme`: estilo editorial (papel, tinta y naranja señal) |
-| Tipografía | Instrument Serif (titulares), Inter (texto) y JetBrains Mono (etiquetas) |
+| Estilos | Tailwind CSS 4 con tokens en `@theme`: papel continuo, tinta de bolígrafo y rojo de sello (ver `DESIGN.md`) |
+| Tipografía | Bricolage Grotesque condensada (titulares), IBM Plex Sans (texto) y Caveat (letra a mano de la demo) |
 | CMS | Sanity (consultas GROQ, Portable Text para el blog) |
 | Imágenes | Sanity Image CDN con formato automático (`@sanity/image-url`) |
 | Hosting | Netlify, con reconstrucción en cada *push* |
@@ -22,8 +22,9 @@ Sitio estático construido con **Astro** y **Tailwind CSS**. Todo el contenido (
 - **Renderizado de Portable Text** con estilos propios para títulos, listas y citas.
 - **SEO**: `title` y `description` por página, Open Graph para compartir en LinkedIn y WhatsApp, URL canónica y `lang="es"`.
 - **Navegación responsive**: barra superior fija en escritorio y menú desplegable en móvil (sin JavaScript).
-- Secciones: Hero · Sectores · Servicios · Proceso · Trabajo · Stack · Escritos · Contacto.
-- Detalles: reloj en vivo con la hora de Colombia, aparición al hacer scroll, cinta animada y respeto a `prefers-reduced-motion`.
+- **Demo interactiva en el inicio**: un acta de entrega llenada a mano que, con un botón, se voltea y muestra el mismo registro en el sistema. Es el único movimiento de la página y respeta `prefers-reduced-motion`.
+- **Arte propio para cada caso** (serie «Registro continuo»), generado como SVG con `node docs/arte/generar.mjs`. La filosofía visual está en `docs/arte/FILOSOFIA.md`.
+- Secciones: inicio con demo, casos, servicios, cómo trabajo, quién está detrás y contacto.
 - Datos fijos (contacto, servicios, proceso) en `src/data/site.js`; el resto viene de Sanity.
 
 ## Estructura
@@ -31,8 +32,7 @@ Sitio estático construido con **Astro** y **Tailwind CSS**. Todo el contenido (
 ```
 src/
 ├── components/
-│   ├── home/        # Hero, Marquee, Services, Process, Projects, Stack, LatestPosts, Contact
-│   ├── blog/        # PostRow
+│   ├── home/        # Hero (demo), Casos, Servicios, ComoTrabajo, QuienSoy, Contacto
 │   └── layouts/     # Navbar, Footer
 ├── layouts/Layout.astro   # <head> con SEO y Open Graph
 ├── pages/

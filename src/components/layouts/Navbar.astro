@@ -2,54 +2,40 @@
 import { CONTACT } from '../../data/site.js'
 
 const links = [
+  { label: 'Casos', href: '/#casos' },
   { label: 'Servicios', href: '/#servicios' },
-  { label: 'Proceso', href: '/#proceso' },
-  { label: 'Trabajo', href: '/#trabajo' },
-  { label: 'Stack', href: '/#stack' },
+  { label: 'Cómo trabajo', href: '/#como-trabajo' },
   { label: 'Blog', href: '/blog' },
 ]
 ---
 
-<header class="sticky top-0 z-50 border-b border-line/80 bg-paper/85 backdrop-blur-md">
-  <div class="container flex h-16 items-center justify-between gap-6">
-    <a href="/" class="group flex items-baseline gap-2" aria-label="Inicio">
-      <span class="font-display text-[1.65rem] leading-none tracking-tight">Sebastian Henao</span>
-      <span class="h-1.5 w-1.5 rounded-full bg-accent transition-transform group-hover:scale-150"></span>
-    </a>
+<header class="sticky top-0 z-40 border-b border-pauta/60 bg-papel/92 backdrop-blur">
+  <div class="container flex h-[4.25rem] items-center justify-between gap-6">
+    <a href="/" class="display text-[1.7rem] leading-none">Sebastian Henao</a>
 
-    <nav class="hidden items-center gap-8 lg:flex" aria-label="Principal">
-      {links.map((l) => (
-        <a href={l.href} class="link-underline text-sm text-ink-2 hover:text-ink">{l.label}</a>
-      ))}
+    <nav class="hidden items-center gap-8 text-[0.95rem] md:flex" aria-label="Principal">
+      {links.map((l) => <a href={l.href} class="hover:underline hover:decoration-pauta hover:decoration-2 hover:underline-offset-[6px]">{l.label}</a>)}
     </nav>
 
-    <div class="hidden items-center gap-5 md:flex">
-      <span class="eyebrow flex items-center gap-2 text-stone">
-        <span class="status-dot relative h-2 w-2 rounded-full bg-emerald-600"></span>
-        Agenda abierta
-      </span>
-      <a
-        href="/#contacto"
-        class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium !text-paper transition-colors hover:bg-accent"
-      >
-        Hablemos
-        <span class="transition-transform group-hover:translate-x-0.5">→</span>
-      </a>
-    </div>
+    <a
+      href={CONTACT.whatsapp()}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="hidden rounded-[6px] bg-tinta px-4 py-2 text-[0.95rem] font-medium !text-papel transition-colors hover:bg-tinta-2 md:inline-block"
+    >
+      Escribirme por WhatsApp
+    </a>
 
-    <!-- Menú móvil sin JavaScript -->
     <details class="group relative md:hidden">
-      <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-ink/15 px-4 py-2 text-sm [&::-webkit-details-marker]:hidden">
-        <span class="group-open:hidden">Menú</span>
-        <span class="hidden group-open:inline">Cerrar</span>
+      <summary class="cursor-pointer list-none rounded-[6px] border border-tinta/30 px-3.5 py-1.5 text-sm [&::-webkit-details-marker]:hidden">
+        <span class="group-open:hidden">Menú</span><span class="hidden group-open:inline">Cerrar</span>
       </summary>
-      <div class="absolute right-0 top-12 w-64 rounded-2xl border border-line bg-paper p-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.35)]">
-        {links.map((l) => (
-          <a href={l.href} class="block rounded-lg px-3 py-2.5 text-base hover:bg-paper-2">{l.label}</a>
-        ))}
-        <a href="/#contacto" class="mt-2 block rounded-full bg-ink px-4 py-3 text-center text-sm font-medium !text-paper">Hablemos →</a>
-        <a href={CONTACT.whatsapp()} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-full border border-ink/15 px-4 py-3 text-center text-sm">WhatsApp</a>
-      </div>
+      <nav class="absolute right-0 top-11 w-60 rounded-[10px] border border-pauta bg-white p-2 shadow-[0_18px_40px_-20px_rgba(28,40,104,0.4)]" aria-label="Principal móvil">
+        {links.map((l) => <a href={l.href} class="block rounded-[4px] px-3 py-2.5 hover:bg-banda">{l.label}</a>)}
+        <a href={CONTACT.whatsapp()} target="_blank" rel="noopener noreferrer" class="mt-1 block rounded-[6px] bg-tinta px-3 py-2.5 text-center font-medium !text-papel">
+          Escribirme por WhatsApp
+        </a>
+      </nav>
     </details>
   </div>
 </header>
