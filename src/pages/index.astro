@@ -5,6 +5,8 @@ import Hero from '../components/home/Hero.astro'
 import Experience from '../components/home/Experience.astro'
 import Skills from '../components/home/Skills.astro'
 import Projects from '../components/home/Projects.astro'
+import Services from '../components/home/Services.astro'
+import Contact from '../components/home/Contact.astro'
 
 import { getProfile } from '../utils/sanity.js'
 import { getExperience } from '../utils/sanity.js'
@@ -29,11 +31,15 @@ const posts = await getPosts()
 
 	<Experience experience={experience} />
 
+	<Services />
+
 	<Skills skills={skills} />
 
   <Projects projects={projects} />
 
   <LatestPosts posts={posts} />
+
+  <Contact profile={profile} />
 
   </main>
 

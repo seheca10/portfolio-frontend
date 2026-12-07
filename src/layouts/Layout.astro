@@ -1,21 +1,44 @@
 ---
 import '../styles/global.css'
-import { getProfile } from '../utils/sanity';
 
-const profile = await getProfile();
+const SITE_NAME = 'Sebastian Henao Cardona'
+const DEFAULT_TITLE = `${SITE_NAME} | Desarrollador Full-Stack · Software a medida e IA`
+const DEFAULT_DESCRIPTION =
+  'Ingeniero de Sistemas con +9 años creando software a medida, integraciones con ERPs, apps móviles y automatización con IA para empresas en Colombia y LatAm. Laravel, Astro, React Native y AWS.'
 
-const { title = profile.name + ' ' + profile.role + ' Web Developer' } = Astro.props
+const {
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  image,
+  type = 'website',
+} = Astro.props
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    
-    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
 
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / redes sociales (LinkedIn, WhatsApp) -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_CO" />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   </head>
 
   <body>

@@ -1,0 +1,67 @@
+---
+// Contact.astro: cierre de la página con los canales de contacto
+const { profile } = Astro.props
+
+const email = profile?.email || 'sebastian.henao1014@outlook.com'
+const linkedin = profile?.linkedin || 'https://www.linkedin.com/in/sebastian-henao-cardona-90825217a/'
+const whatsapp =
+  'https://wa.me/573024264291?text=' +
+  encodeURIComponent('Hola Sebastián, vi tu portafolio y quiero conversar sobre un proyecto.')
+
+const channels = [
+  { label: 'Correo', value: email, href: `mailto:${email}`, note: 'Propuestas y cotizaciones', wide: true },
+  { label: 'WhatsApp', value: '+57 302 426 4291', href: whatsapp, note: 'La vía más rápida' },
+  { label: 'LinkedIn', value: 'Sebastian Henao Cardona', href: linkedin, note: 'Trayectoria y recomendaciones' },
+]
+---
+
+<section id="contact" class="relative py-20 lg:py-28 overflow-hidden">
+  <div class="container relative z-10 mx-auto px-4">
+    <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b0b]/80 p-8 md:p-12 lg:p-16 backdrop-blur-md">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[var(--color-primary)]/10 blur-3xl"></div>
+
+      <div class="relative grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] animate-pulse"></span>
+            <span class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
+              Contacto
+            </span>
+          </div>
+          <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.05em] text-white">
+            Hablemos de tu proyecto
+          </h2>
+          <p class="mt-6 max-w-xl text-base md:text-lg leading-7 text-[var(--color-text-muted)]">
+            Cuéntame qué proceso quieres mejorar. En una conversación corta revisamos si tiene sentido, cuánto tiempo tomaría y cuál sería el primer paso.
+          </p>
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--color-primary)] px-8 py-3.5 text-base font-semibold !text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_25px_rgba(184,255,53,0.3)]"
+          >
+            <span>Agendar conversación</span>
+            <span class="text-lg leading-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </a>
+        </div>
+
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {channels.map((c) => (
+            <li class={c.wide ? "sm:col-span-2" : undefined}>
+              <a
+                href={c.href}
+                target={c.href.startsWith('mailto:') ? undefined : '_blank'}
+                rel="noopener noreferrer"
+                class="group block h-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-primary)]/5"
+              >
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">{c.label}</span>
+                <span class="mt-2 block break-words text-sm font-semibold text-white">{c.value}</span>
+                <span class="mt-1 block text-xs text-[var(--color-text-muted)]">{c.note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

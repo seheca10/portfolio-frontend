@@ -20,7 +20,7 @@ const { post } = Astro.props;
 const profile = await getProfile();
 ---
 
-<Layout title={`${post?.title} | Sebastian Henao Cardona`}>
+<Layout title={`${post?.title} | Sebastian Henao Cardona`} description={post?.excerpt} image={post?.image} type="article">
 
   <Navbar name={profile.name}/>
 

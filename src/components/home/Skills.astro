@@ -61,7 +61,7 @@ const categories = skills?.categories || [];
                       <!-- METADATOS -->
                       <div class="flex items-center gap-2 text-xs text-[var(--color-text-muted)] mt-0.5">
                         {item.experienceYears && (
-                          <span>{item.experienceYears} años exp.</span>
+                          <span>{item.experienceYears} {Number(item.experienceYears) === 1 ? 'año' : 'años'} exp.</span>
                         )}
                         {item.experienceYears && item.countProjects && <span>•</span>}
                         {item.countProjects && (

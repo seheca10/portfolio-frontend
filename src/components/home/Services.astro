@@ -1,0 +1,110 @@
+---
+// Services.astro: servicios empaquetados (qué resuelvo, para quién y qué incluye)
+const WHATSAPP = 'https://wa.me/573024264291?text='
+
+const services = [
+  {
+    tag: '01',
+    title: 'Software a medida para tu operación',
+    problem: '¿Tu equipo trabaja con papel, Excel y WhatsApp?',
+    description:
+      'Digitalizo procesos operativos como inventarios, visitas en campo, PQRS, agendamiento y aprobaciones en una plataforma web segura, con roles, reportes y PDFs automáticos.',
+    includes: ['Levantamiento del proceso', 'Panel administrativo con roles', 'Documentos PDF y firma electrónica', 'Capacitación y soporte'],
+    message: 'Hola Sebastián, quiero digitalizar un proceso de mi empresa.',
+  },
+  {
+    tag: '02',
+    title: 'Integraciones con ERP y APIs',
+    problem: '¿Escribes los mismos datos en tres sistemas distintos?',
+    description:
+      'Conecto tu tienda, app o CRM con Odoo, pasarelas de pago y servicios externos para que la información fluya sola y sin doble digitación.',
+    includes: ['APIs REST documentadas', 'Odoo, pasarelas de pago, WhatsApp', 'Sincronización de inventario y clientes', 'Monitoreo de errores'],
+    message: 'Hola Sebastián, necesito integrar mis sistemas (ERP, tienda o pagos).',
+  },
+  {
+    tag: '03',
+    title: 'Apps móviles y e-commerce',
+    problem: '¿Tus clientes o vendedores necesitan comprar o reportar desde el celular?',
+    description:
+      'Apps en React Native y tiendas web rápidas con precios por mayor y detalle, catálogo administrable y despachos, conectadas a tu backend.',
+    includes: ['App iOS y Android (React Native)', 'Backend Laravel + AWS', 'Pasarela de pagos', 'Publicación en tiendas'],
+    message: 'Hola Sebastián, quiero una app móvil o tienda en línea.',
+  },
+  {
+    tag: '04',
+    title: 'Automatización con IA',
+    problem: '¿Pierdes horas respondiendo las mismas preguntas o pasando datos a mano?',
+    description:
+      'Agentes de IA que atienden por WhatsApp, agendan citas, consultan tu inventario o extraen datos de documentos, integrados con tus sistemas actuales.',
+    includes: ['Asistente por WhatsApp o web', 'Respuestas con tus propios documentos (RAG)', 'Integración con tu base de datos', 'Control de costos por uso'],
+    message: 'Hola Sebastián, me interesa automatizar procesos con IA.',
+  },
+  {
+    tag: '05',
+    title: 'Sitios web de alto rendimiento',
+    problem: '¿Tu web es lenta, difícil de editar o no trae clientes?',
+    description:
+      'Sitios en Astro con CMS (Sanity o WordPress) que cargan rápido, posicionan en Google y que tu equipo puede editar sin programador.',
+    includes: ['Diseño a la medida', 'CMS fácil de editar', 'SEO técnico y Core Web Vitals', 'Hosting y dominio configurados'],
+    message: 'Hola Sebastián, necesito un sitio web rápido y administrable.',
+  },
+]
+---
+
+<section id="services" class="relative py-20 lg:py-28 overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem]"
+  ></div>
+
+  <div class="container relative z-10 mx-auto px-4">
+    <div class="mb-14 lg:mb-20 max-w-3xl">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="h-2.5 w-2.5 rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] animate-pulse"></span>
+        <span class="text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-text-muted)]">
+          Servicios
+        </span>
+      </div>
+
+      <h2 class="text-[clamp(2.3rem,4.5vw,3.8rem)] font-bold leading-[0.95] tracking-[-0.05em] text-white">
+        Cómo puedo ayudarte
+      </h2>
+      <p class="mt-6 text-base md:text-lg leading-7 text-[var(--color-text-muted)]">
+        Trabajo con pymes y empresas en crecimiento de Colombia y LatAm. Primero entiendo el problema del negocio y después escribo el código.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {services.map((service) => (
+        <article class="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0b0b0b]/80 p-6 lg:p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--color-primary)]/40 hover:bg-[#0b0b0b] hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+          <div>
+            <span class="text-xs font-bold tracking-[0.2em] text-[var(--color-primary)]">{service.tag}</span>
+            <h3 class="mt-3 text-xl font-bold tracking-tight text-white transition-colors group-hover:text-[var(--color-primary)]">
+              {service.title}
+            </h3>
+            <p class="mt-3 text-sm font-semibold text-white/80">{service.problem}</p>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">{service.description}</p>
+
+            <ul class="mt-5 space-y-2 border-t border-white/10 pt-5">
+              {service.includes.map((item) => (
+                <li class="flex items-start gap-2 text-sm text-white/80">
+                  <span class="mt-0.5 text-[var(--color-primary)]">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <a
+            href={WHATSAPP + encodeURIComponent(service.message)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-7 inline-flex items-center gap-2 text-sm font-semibold !text-[var(--color-primary)] hover:underline"
+          >
+            <span>Cotizar este servicio</span>
+            <span>↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
