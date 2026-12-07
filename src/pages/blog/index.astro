@@ -2,37 +2,31 @@
 import Layout from '../../layouts/Layout.astro'
 import Navbar from '../../components/layouts/Navbar.astro'
 import Footer from '../../components/layouts/Footer.astro'
+import PostRow from '../../components/blog/PostRow.astro'
 import { getPosts } from '../../utils/sanity'
 
 const posts = await getPosts()
-const fecha = (d) =>
-  d ? new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d)) : ''
-const href = (p) => p.externalUrl || `/blog/${typeof p.slug === 'object' ? p.slug?.current : p.slug}`
 ---
 
-<Layout title="Blog de Sebastian Henao" description="Notas sobre cómo pasar procesos de empresa del papel al software: arquitectura, costos y decisiones técnicas explicadas en simple.">
+<Layout
+  title="Escritos · Sebastian Henao Cardona"
+  description="Artículos sobre arquitectura de software, automatización e IA aplicada a procesos de negocio."
+>
   <Navbar />
-  <main class="container py-16 lg:py-24">
-    <h1 class="display max-w-3xl text-[clamp(3rem,6.5vw,5.4rem)]">Lo que escribo</h1>
-    <p class="mt-6 max-w-xl text-lg text-grafito">
-      Notas sobre cómo pasar procesos del papel al software, para dueños de empresa y para otros desarrolladores.
+  <main class="container pb-24 pt-14 lg:pb-36 lg:pt-20">
+    <p class="reveal eyebrow flex items-center gap-3 text-stone">
+      <span class="text-accent">Blog</span><span class="h-px w-8 bg-line"></span>{posts.length} {posts.length === 1 ? 'artículo' : 'artículos'}
+    </p>
+    <h1 class="reveal mt-6 max-w-4xl font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.02em]">
+      Ideas sobre software <em class="text-accent">y negocio.</em>
+    </h1>
+    <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-ink-2">
+      Lo que aprendo construyendo sistemas para empresas reales: arquitectura, costos, automatización y decisiones técnicas explicadas sin tecnicismos.
     </p>
 
-    <ul class="mt-14 max-w-4xl border-t-2 border-tinta">
-      {posts.map((p) => (
-        <li class="border-b border-pauta/70">
-          <a href={href(p)} class="group grid gap-2 py-7 md:grid-cols-[11rem_1fr] md:gap-8">
-            <time datetime={p.publishedAt} class="text-sm text-grafito md:pt-1.5">{fecha(p.publishedAt || p._createdAt)}</time>
-            <div>
-              <h2 class="display text-[clamp(1.7rem,2.8vw,2.3rem)] group-hover:underline group-hover:decoration-pauta group-hover:decoration-2 group-hover:underline-offset-[6px]">
-                {p.title}
-              </h2>
-              {p.excerpt && <p class="mt-3 max-w-2xl text-grafito">{p.excerpt}</p>}
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="mt-16 border-t border-ink lg:mt-20">
+      {posts.map((post) => <PostRow post={post} />)}
+    </div>
   </main>
   <Footer />
 </Layout>

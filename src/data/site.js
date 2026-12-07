@@ -1,86 +1,69 @@
-// Datos fijos del sitio. Perfil, proyectos, stack y blog vienen de Sanity.
+// Datos fijos del sitio. El contenido editable (perfil, proyectos, stack, blog) sigue viniendo de Sanity.
 
 export const YEARS = 9
 
 export const CONTACT = {
   email: 'sebastian.henao1014@outlook.com',
   whatsappNumber: '+57 302 426 4291',
-  whatsapp: (text = 'Hola Sebastián, vi tu portafolio y quiero contarte sobre un proceso de mi empresa.') =>
+  whatsapp: (text = 'Hola Sebastián, vi tu portafolio y quiero conversar sobre un proyecto.') =>
     `https://wa.me/573024264291?text=${encodeURIComponent(text)}`,
   linkedin: 'https://www.linkedin.com/in/sebastian-henao-cardona-90825217a/',
   github: 'https://github.com/seheca10',
+  location: 'Manizales, Colombia',
+  timezone: 'America/Bogota',
 }
 
-// «Si hoy…» → «Te construyo…»
 export const SERVICES = [
   {
-    today: 'Llevas inventarios, visitas o solicitudes en papel, Excel o grupos de WhatsApp.',
-    build: 'Una plataforma web donde cada registro tiene responsable, fotos, historial y un PDF firmado al final.',
-    message: 'Hola Sebastián, quiero sacar del papel un proceso de mi empresa.',
+    title: 'Software a medida',
+    lead: 'Para equipos que operan con papel, Excel y WhatsApp.',
+    body: 'Digitalizo procesos operativos como inventarios, visitas en campo, PQRS, agendamiento y aprobaciones en plataformas web con roles, trazabilidad, PDFs automáticos y firma electrónica.',
+    tags: ['Laravel', 'Livewire', 'MySQL'],
+    message: 'Hola Sebastián, quiero digitalizar un proceso de mi empresa.',
   },
   {
-    today: 'Escribes el mismo pedido en la tienda, en el ERP y en la factura.',
-    build: 'La conexión entre tu tienda o app y Odoo, para que el pedido se registre una sola vez.',
-    message: 'Hola Sebastián, necesito conectar mi tienda o app con mi ERP.',
+    title: 'Integraciones y APIs',
+    lead: 'Para empresas que escriben los mismos datos en tres sistemas.',
+    body: 'Conecto tienda, app y CRM con Odoo ERP, pasarelas de pago y servicios externos. La información fluye sola, sin doble digitación.',
+    tags: ['Odoo', 'REST', 'Webhooks'],
+    message: 'Hola Sebastián, necesito integrar mis sistemas.',
   },
   {
-    today: 'Tus vendedores o clientes necesitan hacer pedidos desde el celular.',
-    build: 'Una app para Android e iOS conectada a tu inventario, con precios al por mayor y al detal.',
-    message: 'Hola Sebastián, quiero una app móvil para mis clientes o vendedores.',
+    title: 'Apps móviles y e-commerce',
+    lead: 'Para vender y operar desde el celular.',
+    body: 'Apps en React Native y tiendas con precios por mayor y detalle, catálogo administrable y despachos, conectadas a un backend sólido en la nube.',
+    tags: ['React Native', 'Expo', 'AWS'],
+    message: 'Hola Sebastián, quiero una app móvil o tienda en línea.',
   },
   {
-    today: 'Respondes por WhatsApp las mismas preguntas todo el día.',
-    build: 'Un asistente con IA que contesta con la información de tu negocio, agenda citas y te pasa los casos difíciles.',
-    message: 'Hola Sebastián, quiero un asistente con IA para mi negocio.',
+    title: 'Automatización con IA',
+    lead: 'Para dejar de responder lo mismo cien veces al día.',
+    body: 'Asistentes que atienden por WhatsApp, agendan citas, consultan tu inventario o extraen datos de documentos, integrados con los sistemas que ya usas.',
+    tags: ['Agentes', 'RAG', 'WhatsApp'],
+    message: 'Hola Sebastián, me interesa automatizar procesos con IA.',
   },
   {
-    today: 'Tu página web es lenta o tienes que pagarle a alguien por cada cambio.',
-    build: 'Un sitio rápido que tu equipo edita sin programador y que Google puede leer bien.',
-    message: 'Hola Sebastián, necesito un sitio web nuevo.',
+    title: 'Sitios de alto rendimiento',
+    lead: 'Para marcas que necesitan una web rápida que su equipo pueda editar.',
+    body: 'Sitios en Astro con CMS (Sanity o WordPress), SEO técnico y Core Web Vitals en verde.',
+    tags: ['Astro', 'Sanity', 'WordPress'],
+    message: 'Hola Sebastián, necesito un sitio web rápido y administrable.',
   },
 ]
 
 export const PROCESS = [
-  {
-    step: 'Me cuentas cómo trabajan hoy',
-    body: 'Reviso el proceso tal como es, con sus formatos y sus atajos. Muchas veces la mitad del problema se resuelve sin escribir código.',
-  },
-  {
-    step: 'Te propongo qué construir primero',
-    body: 'Un alcance por escrito, con fechas y precio. Empezamos por lo que más tiempo te quita.',
-  },
-  {
-    step: 'Entrego por partes',
-    body: 'Cada dos semanas tienes algo funcionando que puedes probar con tu equipo.',
-  },
-  {
-    step: 'Lo pongo a andar contigo',
-    body: 'Capacito a tu equipo, migro los datos que tengas y sigo pendiente mientras se acostumbran.',
-  },
+  { step: 'Diagnóstico', body: 'Entiendo cómo funciona hoy tu operación, dónde se pierde tiempo y qué vale la pena automatizar primero.' },
+  { step: 'Arquitectura', body: 'Diseño la solución, el alcance y el plan de entregas. Sabes qué recibes, cuándo y cuánto cuesta.' },
+  { step: 'Construcción', body: 'Entregas cortas que puedes probar, con pruebas automatizadas y código documentado.' },
+  { step: 'Acompañamiento', body: 'Puesta en producción, capacitación a tu equipo y soporte mientras el sistema crece.' },
 ]
 
-// Arte propio por caso (serie «Registro continuo», ver public/casos/FILOSOFIA.md)
-export const CASE_ART = {
-  'sistema-de-inventarios-de-propiedades': '/casos/inventarios.svg',
-  'sistema-de-seguimiento-para-vendedores-en-terreno': '/casos/terreno.svg',
-  'app-movil-e-commerce': '/casos/ecommerce.svg',
-}
-
-// Lo que cambió para el cliente, en palabras simples (por slug de Sanity)
-export const CASE_NOTES = {
-  'sistema-de-inventarios-de-propiedades': [
-    'El acta se llena en el apartamento, desde el celular, con fotos de cada espacio.',
-    'Arrendatario y propietario firman en la pantalla y el PDF llega a su correo.',
-    'Si algo está dañado, se abre una solicitud de reparación con cotización y seguimiento.',
-  ],
-  'sistema-de-seguimiento-para-vendedores-en-terreno': [
-    'Cada visita queda registrada con la ubicación real del vendedor.',
-    'El sistema compara esa ubicación con la dirección del cliente.',
-    'El gerente ve cuántas visitas terminan en venta, por vendedor y por zona.',
-  ],
-  'app-movil-e-commerce': [
-    'Clientes al detal y mayoristas compran en la misma app, cada uno con su precio.',
-    'Los pedidos se despachan dentro de Santiago de Chile.',
-    'El catálogo se administra desde un panel web.',
-  ],
-}
+export const SECTORS = [
+  'Inmobiliario',
+  'Logística y ventas en campo',
+  'E-commerce',
+  'Belleza y bienestar',
+  'Eventos y ticketing',
+  'Educación',
+  'Importación y distribución',
+]

@@ -1,24 +1,31 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/wdth.css";
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/400-italic.css";
-@import "@fontsource/ibm-plex-sans/500.css";
-@import "@fontsource/ibm-plex-sans/600.css";
-@import "@fontsource/caveat/500.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/jetbrains-mono";
 
-/* «Del papel al sistema». Ver DESIGN.md */
+/* ==========================================================================
+   Sistema visual: estudio de ingeniería editorial
+   Papel cálido, tinta negra y un único acento naranja señal.
+   ========================================================================== */
 @theme {
-  --color-papel: #fbfbf7;
-  --color-banda: #e2eddd;
-  --color-pauta: #b7d0ba;
-  --color-tinta: #1c2868;
-  --color-tinta-2: #2e3c8c;
-  --color-grafito: #4b4f58;
-  --color-sello: #c4372c;
+  --color-paper: #f3f0e8;
+  --color-paper-2: #ebe6da;
+  --color-ink: #121110;
+  --color-ink-2: #2b2925;
+  --color-stone: #6f6a60;
+  --color-line: #d8d1c2;
+  --color-line-dark: #2e2c28;
+  --color-accent: #ff4a1c;
+  --color-accent-ink: #d93a10;
 
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "IBM Plex Sans", sans-serif;
-  --font-hand: "Caveat", "Segoe Print", cursive;
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --container-width: 1280px;
 }
 
 *,
@@ -29,17 +36,17 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
   margin: 0;
-  background: var(--color-papel);
-  color: var(--color-tinta);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 a {
@@ -52,141 +59,144 @@ img {
   max-width: 100%;
 }
 
-button {
+button,
+input,
+textarea {
   font: inherit;
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-tinta);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
 ::selection {
-  background: var(--color-banda);
-  color: var(--color-tinta);
+  background: var(--color-accent);
+  color: #fff;
 }
 
 .container {
-  width: min(1200px, calc(100% - 40px));
+  width: min(var(--container-width), calc(100% - 40px));
   margin-inline: auto;
 }
 
 @media (min-width: 768px) {
   .container {
-    width: min(1200px, calc(100% - 96px));
+    width: min(var(--container-width), calc(100% - 80px));
   }
 }
 
-/* Títulos condensados: el ancho variable de Bricolage es parte del diseño */
-.display {
-  font-family: var(--font-display);
-  font-stretch: 75%;
-  font-variation-settings: "wdth" 75;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 0.95;
+/* Textura de grano muy sutil sobre el papel */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Papel continuo de impresora contable: franjas verdes + perforaciones laterales */
-.papel-continuo {
-  background-color: #fff;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    var(--color-banda) 0,
-    var(--color-banda) 2.25rem,
-    #fff 2.25rem,
-    #fff 4.5rem
-  );
+/* Etiqueta tipo ficha técnica */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.perforado {
-  --hole: radial-gradient(circle at center, var(--color-papel) 0 5px, transparent 5.5px);
-  background-image: var(--hole), var(--hole);
-  background-size: 22px 24px;
-  background-repeat: repeat-y;
-  background-position: 6px 8px, calc(100% - 6px) 8px;
+/* Subrayado animado para enlaces editoriales */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
 }
 
-/* Enlaces del texto: subrayado de bolígrafo */
-.enlace {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--color-pauta);
-  transition: text-decoration-color 0.2s;
-}
-.enlace:hover {
-  text-decoration-color: var(--color-tinta);
-}
-
-/* ===== Demo del hero: acta en papel ⇄ registro digital ===== */
-.demo {
-  perspective: 1600px;
-}
-.demo-hoja {
-  display: grid;
-  transform-style: preserve-3d;
-  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
-}
-.demo-hoja > * {
-  grid-area: 1 / 1;
-  backface-visibility: hidden;
-}
-.demo-digital {
-  transform: rotateY(180deg);
-}
-.demo[data-estado="digital"] .demo-hoja {
-  transform: rotateY(180deg);
-}
-
-/* El sello aparece al pasar a digital */
-.demo-sello {
+/* Aparición al hacer scroll */
+.reveal {
   opacity: 0;
-  transform: rotate(-14deg) scale(1.6);
-  transition: opacity 0.25s ease 0.85s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) 0.85s;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.demo[data-estado="digital"] .demo-sello {
+.reveal.is-visible {
   opacity: 1;
-  transform: rotate(-14deg) scale(1);
+  transform: none;
+}
+
+/* Cinta de sectores */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+/* Punto de estado "disponible" */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: ping-soft 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .demo-hoja, .demo-sello { transition: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .status-dot::after { animation: none; }
 }
 
-/* Contenido de artículos */
-.articulo h2 {
+/* Contenido de artículos (Portable Text) */
+.prose-editorial h1,
+.prose-editorial h2 {
   font-family: var(--font-display);
-  font-variation-settings: "wdth" 75;
-  font-weight: 700;
-  font-size: 2.1rem;
-  line-height: 1.05;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
   margin: 2.75rem 0 1rem;
 }
-.articulo h3 {
+.prose-editorial h1 { font-size: 2.6rem; }
+.prose-editorial h2 { font-size: 2.1rem; }
+.prose-editorial h3 {
   font-size: 1.2rem;
-  font-weight: 600;
-  margin: 2rem 0 0.6rem;
+  font-weight: 650;
+  margin: 2rem 0 0.75rem;
+  color: var(--color-ink);
 }
-.articulo p,
-.articulo li {
-  color: var(--color-grafito);
-  line-height: 1.75;
+.prose-editorial p,
+.prose-editorial li {
+  font-size: 1.075rem;
+  line-height: 1.8;
+  color: var(--color-ink-2);
 }
-.articulo p { margin: 0 0 1.3rem; }
-.articulo strong { color: var(--color-tinta); font-weight: 600; }
-.articulo ul { list-style: disc; padding-left: 1.3rem; margin: 0 0 1.5rem; }
-.articulo ol { list-style: decimal; padding-left: 1.3rem; margin: 0 0 1.5rem; }
-.articulo li { margin-bottom: 0.5rem; }
-.articulo li::marker { color: var(--color-pauta); }
-.articulo a { text-decoration: underline; text-underline-offset: 3px; }
-.articulo blockquote {
+.prose-editorial p { margin: 0 0 1.4rem; }
+.prose-editorial strong { font-weight: 650; color: var(--color-ink); }
+.prose-editorial ul,
+.prose-editorial ol { padding-left: 1.4rem; margin: 1rem 0 1.75rem; }
+.prose-editorial ul { list-style: disc; }
+.prose-editorial ol { list-style: decimal; }
+.prose-editorial li { margin-bottom: 0.6rem; }
+.prose-editorial li::marker { color: var(--color-accent); }
+.prose-editorial a { color: var(--color-accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.prose-editorial blockquote {
+  border-left: 2px solid var(--color-accent);
+  padding-left: 1.25rem;
   margin: 2rem 0;
-  padding: 0.25rem 0 0.25rem 1.25rem;
-  border-left: 3px solid var(--color-pauta);
-  font-family: var(--font-hand);
-  font-size: 1.9rem;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+@keyframes saludo {
+  0%, 100% { transform: rotate(0deg); }
+  20%, 60% { transform: rotate(16deg); }
+  40%, 80% { transform: rotate(-8deg); }
 }

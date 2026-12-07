@@ -3,26 +3,35 @@ import Layout from '../layouts/Layout.astro'
 import Navbar from '../components/layouts/Navbar.astro'
 import Footer from '../components/layouts/Footer.astro'
 import Hero from '../components/home/Hero.astro'
-import Casos from '../components/home/Casos.astro'
-import Servicios from '../components/home/Servicios.astro'
-import ComoTrabajo from '../components/home/ComoTrabajo.astro'
-import QuienSoy from '../components/home/QuienSoy.astro'
-import Contacto from '../components/home/Contacto.astro'
+import Marquee from '../components/home/Marquee.astro'
+import Services from '../components/home/Services.astro'
+import Process from '../components/home/Process.astro'
+import Projects from '../components/home/Projects.astro'
+import Stack from '../components/home/Stack.astro'
+import LatestPosts from '../components/home/LatestPosts.astro'
+import Contact from '../components/home/Contact.astro'
 
-import { getProfile, getProjects, getPosts } from '../utils/sanity.js'
+import { getProfile, getSkills, getProjects, getPosts } from '../utils/sanity.js'
 
-const [profile, projects, posts] = await Promise.all([getProfile(), getProjects(), getPosts()])
+const [profile, skills, projects, posts] = await Promise.all([
+  getProfile(),
+  getSkills(),
+  getProjects(),
+  getPosts(),
+])
 ---
 
 <Layout>
   <Navbar />
   <main>
-    <Hero />
-    <Casos projects={projects} />
-    <Servicios />
-    <ComoTrabajo />
-    <QuienSoy profile={profile} />
-    <Contacto profile={profile} post={posts?.[0]} />
+    <Hero profile={profile} />
+    <Marquee />
+    <Services />
+    <Process />
+    <Projects projects={projects} />
+    <Stack skills={skills} />
+    {posts?.length > 0 && <LatestPosts posts={posts} />}
+    <Contact profile={profile} />
   </main>
   <Footer />
 </Layout>

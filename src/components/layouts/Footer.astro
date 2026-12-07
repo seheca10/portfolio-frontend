@@ -3,15 +3,41 @@ import { CONTACT } from '../../data/site.js'
 const year = new Date().getFullYear()
 ---
 
-<footer class="border-t border-pauta/60 bg-papel">
-  <div class="container flex flex-col gap-6 py-10 text-sm text-grafito md:flex-row md:items-center md:justify-between">
-    <p>© {year} Sebastian Henao Cardona, Manizales, Colombia.</p>
-    <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Enlaces externos">
-      <a href={CONTACT.whatsapp()} target="_blank" rel="noopener noreferrer" class="enlace">WhatsApp</a>
-      <a href={`mailto:${CONTACT.email}`} class="enlace">Correo</a>
-      <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" class="enlace">LinkedIn</a>
-      <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" class="enlace">GitHub</a>
-      <a href="/blog" class="enlace">Blog</a>
-    </nav>
+<footer class="bg-ink text-paper">
+  <div class="container py-16">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-6">
+        <p class="font-display text-[clamp(2.6rem,6vw,5rem)] leading-none">Sebastian Henao<span class="text-accent">.</span></p>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-paper/60">
+          Ingeniero de Sistemas y Telecomunicaciones. Software a medida, integraciones e IA para empresas en Colombia y LatAm.
+        </p>
+      </div>
+
+      <nav class="md:col-span-3" aria-label="Secciones">
+        <p class="eyebrow text-paper/50">Secciones</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href="/#servicios" class="link-underline">Servicios</a></li>
+          <li><a href="/#proceso" class="link-underline">Proceso</a></li>
+          <li><a href="/#trabajo" class="link-underline">Trabajo</a></li>
+          <li><a href="/blog" class="link-underline">Blog</a></li>
+        </ul>
+      </nav>
+
+      <div class="md:col-span-3">
+        <p class="eyebrow text-paper/50">En línea</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" class="link-underline">LinkedIn ↗</a></li>
+          <li><a href={CONTACT.github} target="_blank" rel="noopener noreferrer" class="link-underline">GitHub ↗</a></li>
+          <li><a href={CONTACT.whatsapp()} target="_blank" rel="noopener noreferrer" class="link-underline">WhatsApp ↗</a></li>
+          <li><a href={`mailto:${CONTACT.email}`} class="link-underline">Correo</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="eyebrow mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line-dark pt-6 text-paper/50">
+      <span>© {year} Sebastian Henao Cardona</span>
+      <span>{CONTACT.location} · <span data-clock>--:--</span> COT</span>
+      <a href="#" class="link-underline">Volver arriba ↑</a>
+    </div>
   </div>
 </footer>

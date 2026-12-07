@@ -2,9 +2,9 @@
 import '../styles/global.css'
 
 const SITE_NAME = 'Sebastian Henao Cardona'
-const DEFAULT_TITLE = `${SITE_NAME}, ingeniero de sistemas: paso a software los procesos de tu empresa`
+const DEFAULT_TITLE = `${SITE_NAME} · Ingeniero de software: plataformas a medida, integraciones e IA`
 const DEFAULT_DESCRIPTION =
-  'Ingeniero de sistemas en Manizales con 9 años construyendo software a la medida: inventarios, ventas en campo, tiendas en línea, apps e integraciones con Odoo para empresas en Colombia y LatAm.'
+  'Ingeniero de Sistemas con +9 años convirtiendo procesos manuales en software a medida: plataformas web, integraciones con ERPs, apps móviles y automatización con IA para empresas en Colombia y LatAm.'
 
 const {
   title = DEFAULT_TITLE,
@@ -21,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fbfbf7" />
+    <meta name="theme-color" content="#f3f0e8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <title>{title}</title>
@@ -41,5 +41,34 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href
   <body>
     <slot />
 
+    <script>
+      // Aparición progresiva de los bloques marcados con .reveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible')
+              io.unobserve(entry.target)
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      )
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+
+      // Reloj en vivo con la hora de Colombia
+      const clocks = document.querySelectorAll<HTMLElement>('[data-clock]')
+      if (clocks.length) {
+        const fmt = new Intl.DateTimeFormat('es-CO', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+          timeZone: 'America/Bogota',
+        })
+        const tick = () => clocks.forEach((c) => (c.textContent = fmt.format(new Date())))
+        tick()
+        setInterval(tick, 15000)
+      }
+    </script>
   </body>
 </html>

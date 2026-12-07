@@ -1,0 +1,15 @@
+---
+import { SECTORS } from '../../data/site.js'
+const items = [...SECTORS, ...SECTORS]
+---
+
+<section aria-label="Sectores en los que he trabajado" class="overflow-hidden border-y border-ink bg-ink py-5 text-paper">
+  <div class="marquee-track flex w-max items-center gap-10 whitespace-nowrap">
+    {items.map((s) => (
+      <span class="flex items-center gap-10 font-display text-[clamp(1.6rem,3vw,2.4rem)] italic leading-none">
+        {s}
+        <span class="h-2 w-2 rounded-full bg-accent not-italic"></span>
+      </span>
+    ))}
+  </div>
+</section>
