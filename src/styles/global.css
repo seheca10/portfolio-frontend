@@ -200,3 +200,11 @@ body::after {
   20%, 60% { transform: rotate(16deg); }
   40%, 80% { transform: rotate(-8deg); }
 }
+
+/* Sin cursivas: las palabras destacadas solo cambian de color */
+.font-display em,
+.prose-editorial h1 em,
+.prose-editorial h2 em {
+  font-style: normal;
+  font-weight: inherit;
+}

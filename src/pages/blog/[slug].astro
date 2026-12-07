@@ -4,7 +4,7 @@ import Navbar from '../../components/layouts/Navbar.astro'
 import Footer from '../../components/layouts/Footer.astro'
 import { PortableText } from 'astro-portabletext'
 import { getPosts } from '../../utils/sanity'
-import { CONTACT } from '../../data/site.js'
+import { CONTACT, arteDe } from '../../data/site.js'
 
 export async function getStaticPaths() {
   const posts = await getPosts()
@@ -44,9 +44,9 @@ const dateLabel = date
         </div>
       </header>
 
-      {post?.image && (
+      {(arteDe(post?.slug) || post?.image) && (
         <div class="container mt-14">
-          <img src={post.image} alt="" class="mx-auto w-full max-w-5xl rounded-[28px]" />
+          <img src={arteDe(post?.slug) ?? post.image} alt="" class="mx-auto w-full max-w-5xl rounded-[28px]" />
         </div>
       )}
 

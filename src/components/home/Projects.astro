@@ -1,6 +1,7 @@
 ---
 import SectionHead from './SectionHead.astro'
 import { urlFor } from '../../utils/imageUrl.js'
+import { arteDe } from '../../data/site.js'
 
 const { projects = [] } = Astro.props
 
@@ -24,12 +25,12 @@ const sorted = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.fe
         <article class="reveal group grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
           <div class:list={['lg:col-span-7', i % 2 === 1 && 'lg:order-2']}>
             <div class="relative overflow-hidden rounded-[24px] bg-ink">
-              {p.image && (
+              {(arteDe(p.slug) || p.image) && (
                 <img
-                  src={urlFor(p.image).width(1400).auto('format').url()}
+                  src={arteDe(p.slug) ?? urlFor(p.image).width(1400).auto('format').url()}
                   alt={fix(p.title)}
                   loading="lazy"
-                  class="aspect-[16/10] w-full object-cover grayscale transition duration-700 ease-out group-hover:scale-[1.03] group-hover:grayscale-0"
+                  class="aspect-[16/10] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
                 />
               )}
               <span class="eyebrow absolute left-5 top-5 rounded-full bg-paper px-3 py-1.5 text-ink">

@@ -1,6 +1,7 @@
 ---
 // Tarjeta de artículo. `destacado` la muestra grande, con la imagen al lado.
 import { urlFor } from '../../utils/imageUrl.js'
+import { arteDe } from '../../data/site.js'
 
 const { post, destacado = false } = Astro.props
 
@@ -17,7 +18,7 @@ const texto = (post.content ?? [])
   .join(' ')
 const palabras = texto.split(/\s+/).filter(Boolean).length
 const minutos = palabras ? Math.max(1, Math.round(palabras / 200)) : null
-const imagen = post.image ? urlFor(post.image).width(destacado ? 1400 : 900).auto('format').url() : null
+const imagen = arteDe(slug) ?? (post.image ? urlFor(post.image).width(destacado ? 1400 : 900).auto('format').url() : null)
 const categorias = post.categories?.map((c) => c.categoryName).filter(Boolean) ?? []
 ---
 

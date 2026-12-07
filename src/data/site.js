@@ -67,3 +67,12 @@ export const SECTORS = [
   'Educación',
   'Importación y distribución',
 ]
+
+// Ilustraciones propias (docs/imagenes/generar.mjs) que reemplazan las imágenes de Sanity
+export const ARTE = {
+  'sistema-de-inventarios-de-propiedades': '/img/caso-inventarios.svg',
+  'sistema-de-seguimiento-para-vendedores-en-terreno': '/img/caso-terreno.svg',
+  'app-movil-e-commerce': '/img/caso-ecommerce.svg',
+  'de-procesos-manuales-a-plataformas-escalables-como-la-arquitectura-de-software-reduce-costos-operativos': '/img/blog-procesos.svg',
+}
+export const arteDe = (slug) => ARTE[typeof slug === 'object' ? slug?.current : slug] ?? null

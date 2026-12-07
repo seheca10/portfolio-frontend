@@ -10,7 +10,7 @@ Sitio estático construido con **Astro** y **Tailwind CSS**. Todo el contenido (
 |---|---|
 | Framework | Astro 7 (SSG) |
 | Estilos | Tailwind CSS 4 con tokens en `@theme`: estilo editorial (papel, tinta y naranja señal) |
-| Tipografía | Fraunces (titulares), Inter (texto) y JetBrains Mono (etiquetas) |
+| Tipografía | Fraunces (sin cursivas) (titulares), Inter (texto) y JetBrains Mono (etiquetas) |
 | CMS | Sanity (consultas GROQ, Portable Text para el blog) |
 | Imágenes | Sanity Image CDN con formato automático (`@sanity/image-url`) |
 | Hosting | Netlify, con reconstrucción en cada *push* |
@@ -24,6 +24,7 @@ Sitio estático construido con **Astro** y **Tailwind CSS**. Todo el contenido (
 - **Navegación responsive**: barra superior fija en escritorio y menú desplegable en móvil (sin JavaScript).
 - Secciones: Hero · Sectores · Servicios · Proceso · Trabajo · Stack · Escritos · Contacto.
 - Detalles: reloj en vivo con la hora de Colombia, aparición al hacer scroll, cinta animada y respeto a `prefers-reduced-motion`.
+- Ilustraciones propias en `public/img/`, generadas con `node docs/imagenes/generar.mjs`; reemplazan las imágenes de Sanity según el slug (`ARTE` en `src/data/site.js`).
 - Datos fijos (contacto, servicios, proceso) en `src/data/site.js`; el resto viene de Sanity.
 
 ## Estructura
