@@ -6,6 +6,7 @@ import PostRow from '../../components/blog/PostRow.astro'
 import { getPosts } from '../../utils/sanity'
 
 const posts = await getPosts()
+const [primero, ...resto] = posts
 ---
 
 <Layout
@@ -24,8 +25,13 @@ const posts = await getPosts()
       Lo que aprendo construyendo sistemas para empresas reales: arquitectura, costos, automatización y decisiones técnicas explicadas sin tecnicismos.
     </p>
 
-    <div class="mt-16 border-t border-ink lg:mt-20">
-      {posts.map((post) => <PostRow post={post} />)}
+    <div class="mt-16 space-y-8 lg:mt-20">
+      {primero && <PostRow post={primero} destacado />}
+      {resto.length > 0 && (
+        <div class="grid gap-8 md:grid-cols-2">
+          {resto.map((post) => <PostRow post={post} />)}
+        </div>
+      )}
     </div>
   </main>
   <Footer />

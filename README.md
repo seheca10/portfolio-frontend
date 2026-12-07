@@ -10,7 +10,7 @@ Sitio estático construido con **Astro** y **Tailwind CSS**. Todo el contenido (
 |---|---|
 | Framework | Astro 7 (SSG) |
 | Estilos | Tailwind CSS 4 con tokens en `@theme`: estilo editorial (papel, tinta y naranja señal) |
-| Tipografía | Instrument Serif (titulares), Inter (texto) y JetBrains Mono (etiquetas) |
+| Tipografía | Fraunces (titulares), Inter (texto) y JetBrains Mono (etiquetas) |
 | CMS | Sanity (consultas GROQ, Portable Text para el blog) |
 | Imágenes | Sanity Image CDN con formato automático (`@sanity/image-url`) |
 | Hosting | Netlify, con reconstrucción en cada *push* |

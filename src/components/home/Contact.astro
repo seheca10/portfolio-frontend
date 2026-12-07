@@ -1,5 +1,6 @@
 ---
 import { CONTACT } from '../../data/site.js'
+import Icon from '../Icon.astro'
 
 const { profile } = Astro.props
 const email = profile?.email || CONTACT.email
@@ -15,11 +16,11 @@ const linkedin = profile?.linkedin || CONTACT.linkedin
     </p>
 
     <h2 class="reveal mt-8 max-w-5xl font-display text-[clamp(3.2rem,8.5vw,8.5rem)] leading-[0.9] tracking-[-0.02em]">
-      ¿Tienes un proceso que <em>quieras automatizar?</em>
+      Tomemos un café y hablemos de cómo <em>potenciar tu negocio.</em>
     </h2>
 
     <p class="reveal mt-8 max-w-xl text-lg leading-relaxed text-ink/80">
-      Cuéntamelo. En una conversación corta revisamos si tiene sentido, cuánto tomaría y cuál sería el primer paso.
+      Cuéntame qué te quita tiempo hoy. En una conversación corta revisamos qué se puede automatizar, cuánto tomaría y cuál sería el primer paso.
     </p>
 
     <div class="reveal mt-12 flex flex-wrap items-center gap-3">
@@ -42,16 +43,16 @@ const linkedin = profile?.linkedin || CONTACT.linkedin
 
     <dl class="reveal mt-20 grid gap-8 border-t border-ink/25 pt-8 sm:grid-cols-3">
       <div>
-        <dt class="eyebrow text-ink/60">Correo</dt>
+        <dt class="eyebrow flex items-center gap-2 text-ink/60"><Icon name="mail" class="h-4 w-4" />Correo</dt>
         <dd class="mt-2"><a href={`mailto:${email}`} class="link-underline break-all text-lg font-medium">{email}</a></dd>
       </div>
       <div>
-        <dt class="eyebrow text-ink/60">WhatsApp</dt>
+        <dt class="eyebrow flex items-center gap-2 text-ink/60"><Icon name="whatsapp" class="h-4 w-4" />WhatsApp</dt>
         <dd class="mt-2"><a href={CONTACT.whatsapp()} target="_blank" rel="noopener noreferrer" class="link-underline text-lg font-medium">{CONTACT.whatsappNumber}</a></dd>
       </div>
       <div>
-        <dt class="eyebrow text-ink/60">LinkedIn</dt>
-        <dd class="mt-2"><a href={linkedin} target="_blank" rel="noopener noreferrer" class="link-underline text-lg font-medium">Sebastian Henao Cardona ↗</a></dd>
+        <dt class="eyebrow flex items-center gap-2 text-ink/60"><Icon name="linkedin" class="h-4 w-4" />LinkedIn</dt>
+        <dd class="mt-2"><a href={linkedin} target="_blank" rel="noopener noreferrer" class="link-underline text-lg font-medium">Sebastian Henao Cardona</a></dd>
       </div>
     </dl>
   </div>

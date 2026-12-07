@@ -1,5 +1,6 @@
 ---
 import { CONTACT } from '../../data/site.js'
+import Icon from '../Icon.astro'
 
 const links = [
   { label: 'Servicios', href: '/#servicios' },
@@ -32,8 +33,8 @@ const links = [
         href="/#contacto"
         class="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium !text-paper transition-colors hover:bg-accent"
       >
-        Hablemos
-        <span class="transition-transform group-hover:translate-x-0.5">→</span>
+        <Icon name="cafe" class="h-[18px] w-[18px] transition-transform group-hover:-rotate-12" />
+        ¿Tomamos un café?
       </a>
     </div>
 
@@ -47,7 +48,7 @@ const links = [
         {links.map((l) => (
           <a href={l.href} class="block rounded-lg px-3 py-2.5 text-base hover:bg-paper-2">{l.label}</a>
         ))}
-        <a href="/#contacto" class="mt-2 block rounded-full bg-ink px-4 py-3 text-center text-sm font-medium !text-paper">Hablemos →</a>
+        <a href="/#contacto" class="mt-2 block rounded-full bg-ink px-4 py-3 text-center text-sm font-medium !text-paper">¿Tomamos un café?</a>
         <a href={CONTACT.whatsapp()} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-full border border-ink/15 px-4 py-3 text-center text-sm">WhatsApp</a>
       </div>
     </details>

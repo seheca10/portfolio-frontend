@@ -1,6 +1,13 @@
 ---
 import { CONTACT } from '../../data/site.js'
+import Icon from '../Icon.astro'
 const year = new Date().getFullYear()
+const redes = [
+  { label: 'LinkedIn', href: CONTACT.linkedin, icono: 'linkedin', externo: true },
+  { label: 'GitHub', href: CONTACT.github, icono: 'github', externo: true },
+  { label: 'WhatsApp', href: CONTACT.whatsapp(), icono: 'whatsapp', externo: true },
+  { label: 'Correo', href: `mailto:${CONTACT.email}`, icono: 'mail', externo: false },
+]
 ---
 
 <footer class="bg-ink text-paper">
@@ -25,11 +32,17 @@ const year = new Date().getFullYear()
 
       <div class="md:col-span-3">
         <p class="eyebrow text-paper/50">En línea</p>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" class="link-underline">LinkedIn ↗</a></li>
-          <li><a href={CONTACT.github} target="_blank" rel="noopener noreferrer" class="link-underline">GitHub ↗</a></li>
-          <li><a href={CONTACT.whatsapp()} target="_blank" rel="noopener noreferrer" class="link-underline">WhatsApp ↗</a></li>
-          <li><a href={`mailto:${CONTACT.email}`} class="link-underline">Correo</a></li>
+        <ul class="mt-4 space-y-3 text-sm">
+          {redes.map((r) => (
+            <li>
+              <a href={r.href} target={r.externo ? '_blank' : undefined} rel={r.externo ? 'noopener noreferrer' : undefined} class="group inline-flex items-center gap-3">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full border border-paper/20 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-ink">
+                  <Icon name={r.icono} class="h-4 w-4" />
+                </span>
+                <span class="link-underline">{r.label}</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
@@ -37,7 +50,7 @@ const year = new Date().getFullYear()
     <div class="eyebrow mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line-dark pt-6 text-paper/50">
       <span>© {year} Sebastian Henao Cardona</span>
       <span>{CONTACT.location} · <span data-clock>--:--</span> COT</span>
-      <a href="#" class="link-underline">Volver arriba ↑</a>
+      <a href="#" class="link-underline">Volver arriba</a>
     </div>
   </div>
 </footer>
