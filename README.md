@@ -21,7 +21,7 @@ Sitio estático construido con **Astro** y **Tailwind CSS**. Todo el contenido (
 - **Contenido 100 % administrable** desde Sanity Studio.
 - **Renderizado de Portable Text** con estilos propios para títulos, listas y citas.
 - **SEO**: `title` y `description` por página, Open Graph para compartir en LinkedIn y WhatsApp, URL canónica y `lang="es"`.
-- **Navegación responsive**: barra superior en escritorio y *dock* inferior en móvil, con *smooth scroll*.
+- **Navegación responsive**: barra superior fija en escritorio y menú desplegable en móvil (sin JavaScript).
 - Secciones: Hero · Sectores · Servicios · Proceso · Trabajo · Stack · Escritos · Contacto.
 - Detalles: reloj en vivo con la hora de Colombia, aparición al hacer scroll, cinta animada y respeto a `prefers-reduced-motion`.
 - Datos fijos (contacto, servicios, proceso) en `src/data/site.js`; el resto viene de Sanity.
